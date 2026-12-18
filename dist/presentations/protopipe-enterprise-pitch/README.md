@@ -38,7 +38,7 @@ Render static output:
 
 The rendered site is written to `_site/`.
 
-Export a color PDF through Reveal.js and Chromium:
+Export a color PDF with Python 3, Playwright (`python3 -m pip install playwright`) and Chrome or Chromium. Set `BROWSER_BIN` for a custom executable.
 
 ```bash
 ./scripts/export-pdf.sh

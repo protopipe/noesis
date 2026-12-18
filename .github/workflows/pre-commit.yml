@@ -3,7 +3,7 @@ name: Mechanics naming guard
 on:
   pull_request:
     paths:
-      - "doc/06_mechanics/**/*.md"
+      - "doc/07_mechanics/**/*.md"
   push:
     branches: [main]
 

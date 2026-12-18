@@ -4,7 +4,7 @@ In this folder, you can see all source files for the Protopipe logo.
 
 There is one version as HTML and one as SVG.
 
-In order to generate the vectorized svg, you have to install the fonts from the fonts [folder](../../fonts). Follow the instructions in the [README](../../fonts/README.md) there.
+In order to generate the vectorized svg, you have to install the fonts from the fonts [folder](../../fonts/README.md). Follow the instructions in the [README](../../fonts/README.md) there.
 
 ## HTML
 

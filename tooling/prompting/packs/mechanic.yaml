@@ -203,7 +203,7 @@ context:
     - "05_problems/**/*.md"
 
     # Use-Cases (outcome validation)
-    - "06_desired-outocmes/**/*.md"
+    - "06_desired-outcomes/**/*.md"
 
     # Canonical terminology
     - "02_language/glossary.md"
