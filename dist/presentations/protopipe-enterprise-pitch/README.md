@@ -48,6 +48,53 @@ The PDF is written to `_site/protopipe-enterprise-pitch.pdf`. Print styles
 preserve slide colors and place transparent SVG diagrams on a dark neutral
 surface.
 
+### Test the PDF and interactive presentation
+
+Use Python 3.12, Quarto 1.11.9, Chrome/Chromium 156, Liberation Sans and
+DejaVu Sans Mono to reproduce the reviewed Linux rendering. Set
+`BROWSER_BIN` if multiple browsers are installed. Run from this directory.
+
+```bash
+python3 -m pip install -r tests/requirements.txt
+CHECK_PITCH_LAYOUT=1 ./scripts/export-pdf.sh
+python3 scripts/check_pdf.py
+python3 scripts/check_web.py
+```
+
+Playwright checks print-media text, images and iframe bounds for overlap,
+overflow and intrusion into the 40 px footer. The export checks one 16:9
+page per slide, its heading and visible words of at least four letters or
+digits. The [interactive checks](docs/web-tests.md) use the same build.
+
+The PDF comparison rasterizes each exported page at 96 dpi using PDFium.
+The test fails on a page count or dimension change, a missing reference,
+or more than 16 pixels on one page differing by over 16 in any RGB channel.
+On failure, inspect `_site/pdf-diffs/` for expected and actual images and
+a grayscale view with changes in pink. The Pages workflow includes these
+files and the current PDF in the `presentation-diagnostics` artifact.
+
+#### Approve an intentional layout change
+
+Review the exported PDF and all changed pages first. Once approved, use
+the exact reviewed file to generate a candidate set in a new directory.
+The comparison command and CI only read the approved images.
+
+```bash
+python3 scripts/check_pdf.py /path/to/reviewed.pdf --prepare _site/pdf-candidate
+```
+
+Check the candidate PNGs and verify `source.sha256` against the reviewed
+file. To promote the complete approved set, move the previous set to a
+fresh backup location and stage the replacement for review.
+
+```bash
+mv -T tests/approved _site/pdf-previous
+mv -T _site/pdf-candidate tests/approved
+python3 scripts/check_pdf.py
+git add -A tests/approved
+git diff --cached --stat -- tests/approved
+```
+
 Manual fallback:
 
 1. Start `./scripts/preview.sh`.

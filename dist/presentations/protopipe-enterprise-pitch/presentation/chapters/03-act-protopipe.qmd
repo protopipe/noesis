@@ -152,9 +152,9 @@ The cockpit does not report activity. It forces strategy to remain connected to 
 
 <div class="cockpit-demo-frame">
 <iframe
-  src="../assets/mockups/ProtopipeCockpit.html"
+  src="../assets/mockups/ProtopipeCockpit.html#overview"
   title="Interactive Protopipe Executive Strategy Cockpit"
-  loading="lazy">
+  loading="eager">
 </iframe>
 </div>
 
@@ -162,7 +162,7 @@ The cockpit does not report activity. It forces strategy to remain connected to 
 
 ## 19. KPI Tree: The Cockpit Backbone
 
-<p class="slide-kicker">The KPI Tree is the working model of CFO and Controlling: it makes the causal path from strategic intent to financial effect explicit.</p>
+<p class="slide-kicker">The KPI Tree is the working model for the CFO and the controlling team. It makes the causal path from strategic intent to financial effect explicit.</p>
 
 <div class="kpi-backbone">
 <div class="kpi-tree">
@@ -421,9 +421,9 @@ BDD is the communication protocol. The catalog is the living product knowledge i
 <span>01 · Install and mark</span>
 <strong>Composer becomes the legacy proxy</strong>
 <div class="composer-marker">
-<code>&lt;!-- protopipe:slot checkout-cta --&gt;</code>
+<code>&lt;!&#45;&#45; protopipe:slot checkout-cta &#45;&#45;&gt;</code>
 <code>  &lt;button&gt;Buy now&lt;/button&gt;</code>
-<code>&lt;!-- /protopipe:slot --&gt;</code>
+<code>&lt;!&#45;&#45; /protopipe:slot &#45;&#45;&gt;</code>
 </div>
 <p>Composer proxies the unchanged monolith response. HTML markers identify the first replaceable surface without a page rewrite.</p>
 <em>Planned bootstrap adapter</em>
@@ -474,7 +474,7 @@ BDD is the communication protocol. The catalog is the living product knowledge i
 
 ## 24. Storybook: UX Communication Layer
 
-<p class="slide-kicker">Storybook turns frontend intent into an executable product contract before productive backends or runtime integration exist.</p>
+<p class="slide-kicker">Storybook turns frontend intent into an executable product contract before production backends or runtime integration exist.</p>
 
 <div class="storybook-system">
 <div class="storybook-inputs">

@@ -83,7 +83,7 @@
 </div>
 
 <div class="extension-boundary">
-<b>Marketplace:</b> Operate provider identity, payment, access, commitments, reputation, corrections, and disputes.
+<b>Marketplace:</b> Manages provider identity, payment, access, commitments, reputation, corrections, and disputes.
 <b>Protopipe:</b> Stays out of marketplace operation and uses the evidence context for strategic learning.
 </div>
 
@@ -191,9 +191,9 @@
 <div class="synesis-input">
 <span>Participants enter with context</span>
 <div>
-<i><b>Perspective</b>Which reality do I represent?</i>
-<i><b>Position</b>What do I currently support?</i>
-<i><b>Hypothesis</b>What would change my mind?</i>
+<i><b>Perspective</b> Which reality do I represent?</i>
+<i><b>Position</b> What do I currently support?</i>
+<i><b>Hypothesis</b> What would change my mind?</i>
 </div>
 </div>
 

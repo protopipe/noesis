@@ -264,10 +264,21 @@ h2{font-size:18px;margin:0}
   .grid,.reality-signal-grid{grid-template-columns:1fr}
   .overall-layout,.financial-mini{grid-template-columns:1fr}
 }
+/* The pitch opens on the dashboard, with strategies below the fold. */
+#overview:target {max-width:none;padding:12px;--muted:#b6ccc5}
+#overview:target .hero {display:none}
+#overview:target .topbar {position:static;padding:8px 16px}
+#overview:target .direction {margin:10px 0 0}
+#overview:target .overall-layout {gap:12px}
+#overview:target .financial-mini {grid-template-columns:92px 146px 1fr}
+#overview:target .main {margin-top:22px}
+@media print {
+  #overview:target .main {display:none}
+}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="overview">
   <nav class="topbar">
     <div class="logo">
         <img src="https://raw.githubusercontent.com/protopipe/noesis/refs/heads/main/doc/09_identity/assets/logo/out/svg/logo-color-small.svg" alt="Protopipe" class="logo-img" />

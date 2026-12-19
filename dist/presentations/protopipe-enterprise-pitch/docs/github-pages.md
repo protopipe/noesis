@@ -1,61 +1,24 @@
-# GitHub Pages Deployment Strategy
+# Publishing the Enterprise Pitch
 
-Recommended deployment target: GitHub Pages with Quarto rendering in CI.
+The repository's [Pages workflow](../../../../.github/workflows/pages.yml)
+renders the presentation, checks the PDF and the interactive deck, and
+publishes both together with the MkDocs documentation on pushes to `main`.
 
-## Local Render
+- [Interactive presentation](https://protopipe.github.io/noesis/pitch/presentation/)
+- [PDF download](https://protopipe.github.io/noesis/protopipe-enterprise-pitch.pdf)
+
+## Local preview
+
+From the repository root, with the [presentation dependencies](../README.md)
+and MkDocs Material installed, run the following commands.
 
 ```bash
-cd dist/presentations/protopipe-enterprise-pitch
-quarto render
+dist/presentations/protopipe-enterprise-pitch/scripts/export-pdf.sh
+mkdocs serve
 ```
 
-## Suggested Workflow
-
-Create `.github/workflows/protopipe-presentation.yml` at the repository root if
-this deck becomes a published artifact.
-
-```yaml
-name: Protopipe Presentation
-
-on:
-  push:
-    branches: [main]
-    paths:
-      - "dist/presentations/protopipe-enterprise-pitch/**"
-      - ".github/workflows/protopipe-presentation.yml"
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: quarto-dev/quarto-actions/setup@v2
-      - name: Render presentation
-        working-directory: dist/presentations/protopipe-enterprise-pitch
-        run: quarto render
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/presentations/protopipe-enterprise-pitch/_site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-## Publication Model
-
-Keep the deck in `dist/` because it is derived and audience-specific. Promote
-only reusable language, constraints, or identity decisions back into `doc/`.
-
+The home page links to the available outputs. The interactive presentation
+opens in a new tab so that Reveal.js controls navigation. The
+[MkDocs hook](../../../../tooling/docs.py) preserves the Quarto directory
+structure under `pitch/`. When adding new asset types or directories, include
+them in the hook and verify the published layout from the home page.

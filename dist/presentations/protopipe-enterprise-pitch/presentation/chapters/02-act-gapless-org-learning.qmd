@@ -157,7 +157,7 @@ A hypothesis belongs to a strategy topic and states what should become measurabl
 <div class="artifact-card experiment">
 <span>Experiment</span>
 <strong>Measured System Change</strong>
-An experiment tries to prove a hypothesis by changing or replacing part of the current system and expecting metric movement.
+An experiment tests a hypothesis by changing part of the system and measuring the effect.
 <em>Visible as portfolio experiment.</em>
 </div>
 

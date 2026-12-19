@@ -148,7 +148,7 @@ decision behavior.
 <strong>“This threatens roadmap, budget, ownership, and commitment.”</strong>
 </div>
 <div class="translation-result">
-Not the best idea wins. The most connectable communication wins.
+The idea people can connect to their work often wins.
 </div>
 </div>
 
@@ -177,7 +177,7 @@ decision premises. Good ideas fail when they cannot connect across those codes.
 <div class="loop-arrow">→</div>
 <div class="loop-step">More opinions</div>
 <div class="loop-arrow">→</div>
-<div class="loop-step critical">Power word</div>
+<div class="loop-step critical">Executive override</div>
 <div class="loop-arrow">→</div>
 <div class="loop-step low-reward">Low-risk,<br>low-reward decision</div>
 </div>

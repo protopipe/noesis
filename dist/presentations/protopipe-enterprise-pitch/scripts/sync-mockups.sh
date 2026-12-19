@@ -11,3 +11,4 @@ mkdir -p "$target_dir"
 sed \
   's|https://raw.githubusercontent.com/protopipe/noesis/refs/heads/main/doc/09_identity/assets/logo/out/svg/logo-color-small.svg|../logos/protopipe-logo-color-full.svg|' \
   "$source_file" > "$target_file"
+cp "$project_root/../../mockups/strategy-detail.html" "$target_dir/strategy-detail.html"

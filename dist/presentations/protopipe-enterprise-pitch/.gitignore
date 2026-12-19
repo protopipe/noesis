@@ -2,6 +2,7 @@
 /_site/
 /.jupyter_cache/
 /assets/mockups/ProtopipeCockpit.html
+/assets/mockups/strategy-detail.html
 
 
 **/*.quarto_ipynb

@@ -791,7 +791,7 @@ $mainFontSize: 34px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin-top: 1rem;
-  max-width: 940px;
+  max-width: 1240px;
 }
 
 .mechanic-type-card {
@@ -889,7 +889,7 @@ $mainFontSize: 34px;
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
   margin-top: 0.62rem;
-  max-width: 1280px;
+  max-width: 1540px;
 }
 
 .culture-bpmn-block {
@@ -938,18 +938,24 @@ $mainFontSize: 34px;
   color: var(--pp-learning);
 }
 
-.culture-bpmn-heading strong,
+.culture-bpmn-heading strong {
+  display: block;
+  font-size: 0.56em;
+  line-height: 1.2;
+}
+
 .culture-example strong {
   display: block;
   color: var(--pp-text);
-  font-size: 0.48em;
+  font-size: 1.25em;
+  margin: 0.75rem 0;
   line-height: 1.12;
 }
 
 .culture-bpmn-block img {
   display: block;
   width: 100%;
-  max-height: 145px;
+  max-height: 190px;
   margin: 0;
 }
 
@@ -1264,11 +1270,6 @@ $mainFontSize: 34px;
   height: 100%;
   border: 0;
   background: var(--pp-bg);
-}
-
-.cockpit-demo-slide .footer,
-.cockpit-demo-slide .slide-number {
-  opacity: 0.32;
 }
 
 .kpi-backbone {
@@ -2600,7 +2601,7 @@ $mainFontSize: 34px;
 }
 
 .pressure-card > span,
-.mandate-question > span,
+.mandate-question span,
 .mandate-definition span,
 .operational-step > span {
   display: block;
@@ -2656,7 +2657,7 @@ $mainFontSize: 34px;
   padding: 0.2rem 0.65rem;
 }
 
-.mandate-question > strong {
+.mandate-question strong {
   display: block;
   color: var(--pp-text);
   font-size: 0.64em;
@@ -3321,6 +3322,11 @@ $mainFontSize: 34px;
   max-width: 1240px;
 }
 
+.responsibility-effects > p,
+.feedback-return > p {
+  display: contents;
+}
+
 .responsibility-effects span {
   min-height: 82px;
   display: flex;
@@ -3477,161 +3483,6 @@ $mainFontSize: 34px;
   text-underline-offset: 0.14em;
 }
 
-@media (max-width: 900px) {
-  .problem-triad,
-  .wound-grid,
-  .luhmann-codes,
-  .luhmann-path,
-  .luhmann-points,
-  .translation-wound,
-  .meeting-loop,
-  .deliberation-model,
-  .architecture-wound,
-  .responsibility-bpm,
-  .responsibility-lane,
-  .responsibility-effects,
-  .survival-anchors,
-  .outcome-map,
-  .mechanic-chain,
-  .mechanic-type-grid,
-  .mechanic-grid,
-  .culture-examples,
-  .noesis-levels,
-  .cockpit-map,
-  .kpi-backbone,
-  .kpi-level-row,
-  .reality-feedback,
-  .feedback-return,
-  .catalog-model,
-  .catalog-trace-context,
-  .catalog-feature,
-  .catalog-progress-shift,
-  .composer-flow,
-  .composer-zero-one,
-  .storybook-system,
-  .storybook-publication,
-  .entry-mandate,
-  .entry-foundation,
-  .pressure-grid,
-  .mandate-definition,
-  .mandate-constraints,
-  .operational-entry,
-  .operational-principles,
-  .external-signals,
-  .synesis-model,
-  .synesis-integration,
-  .vision-close,
-  .artifact-flow,
-  .shared-reality-flow,
-  .circle-stack,
-  .golden-visual,
-  .bpm-flow,
-  .bpm-steps {
-    grid-template-columns: 1fr;
-  }
-
-  .feedback-arrow,
-  .external-arrow,
-  .synesis-arrow {
-    transform: rotate(90deg);
-  }
-
-  .golden-rings {
-    width: min(520px, 78vw);
-  }
-
-  .problem,
-  .wound-card,
-  .architecture-card,
-  .outcome-card,
-  .mechanic-type-card,
-  .mechanic-card,
-  .culture-example,
-  .noesis-level,
-  .cockpit-panel,
-  .artifact-card,
-  .circle-item {
-    min-height: 0;
-  }
-
-  .bpm-lane {
-    border-right: 0;
-    border-bottom: 1px solid var(--pp-line);
-  }
-
-  .bpm-arrow {
-    transform: rotate(90deg);
-  }
-
-  .responsibility-flow,
-  .responsibility-lane.control .responsibility-flow {
-    grid-template-columns: 1fr;
-  }
-
-  .responsibility-arrow {
-    transform: rotate(90deg);
-  }
-
-  .mechanic-arrow {
-    transform: rotate(90deg);
-  }
-
-  .culture-bpmn-block {
-    grid-template-columns: 1fr;
-  }
-
-  .cockpit-quadrants,
-  .cockpit-quadrants > p,
-  .cockpit-strategy-list,
-  .cockpit-strategy-list > p,
-  .cockpit-detail-list,
-  .cockpit-detail-list > p {
-    grid-template-columns: 1fr;
-  }
-
-  .catalog-convergence {
-    transform: rotate(90deg);
-  }
-
-  .catalog-progress-shift > b {
-    transform: rotate(90deg);
-  }
-
-  .composer-arrow {
-    transform: rotate(90deg);
-  }
-
-  .storybook-publication > div {
-    flex-wrap: wrap;
-  }
-
-  .operational-arrow {
-    transform: rotate(90deg);
-  }
-
-  .vision-loop {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .storybook-publication > p,
-  .storybook-publication > em {
-    border-left: 0;
-    border-top: 1px solid var(--pp-line);
-    padding-top: 0.5rem;
-    padding-left: 0;
-  }
-
-  .catalog-status-legend {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .catalog-status-legend strong {
-    margin-left: 0;
-  }
-}
-
 .reveal .footer {
   color: var(--pp-dim);
   font-size: 0.42em;
@@ -3713,4 +3564,175 @@ $mainFontSize: 34px;
 
 #title-slide h1 {
   color: var(--pp-text);
+}
+
+// Reveal scales one 1600 × 900 layout for both the browser and PDF.
+.reveal, .reveal h1, .reveal h2, .reveal h3 {
+  font-family: Arial, "Liberation Sans", sans-serif;
+}
+
+.reveal h1, .reveal h2 {
+  max-width: none;
+}
+
+.reveal .footer > p {
+  max-width: none;
+  text-align: left;
+}
+
+.reveal {
+  --pp-dim: #adc2bc;
+  --pp-muted: #d1dfda;
+}
+
+.reveal .slide-kicker, .reveal .references p, .reveal .source-note,
+.reveal .extension-boundary p, .reveal .golden-note p {
+  max-width: 95%;
+}
+
+.reveal .culture-bpmn-block p {
+  max-width: none;
+  margin: 0;
+}
+
+.reveal .culture-bpmn-block img,
+.reveal .enterprise-bpmn-img {
+  background: #102520;
+  max-width: 100%;
+  margin: 0;
+}
+
+.reveal .cockpit-demo-frame iframe {
+  max-width: none;
+  max-height: none;
+}
+
+.reveal .ring-copy, .reveal .golden-ring.why .ring-copy {
+  font-size: 0.42em;
+  max-width: 26ch;
+}
+
+.reveal .golden-ring.why .ring-copy {
+  max-width: 14ch;
+}
+
+.reveal .golden-ring.what {
+  padding-bottom: 0.55rem;
+}
+
+.reveal .external-signals, .reveal .synesis-model,
+.reveal .synesis-integration, .reveal .extension-boundary {
+  max-width: 1500px;
+}
+
+.reveal .external-signals strong, .reveal .synesis-model strong {
+  font-size: 0.66em;
+}
+
+.reveal .external-provider p, .reveal .external-destination p,
+.reveal .external-signals i, .reveal .synesis-model i,
+.reveal .synesis-ai, .reveal .extension-boundary {
+  font-size: 0.52em;
+}
+
+.reveal .synesis-input b {
+  display: block;
+  color: var(--pp-text);
+}
+
+.reveal .source-note, .reveal .extension-badge {
+  font-size: 0.44em;
+}
+
+.reveal h2 {
+  text-wrap: balance;
+}
+
+.reveal #cockpit-in-action h2 {
+  padding-top: 14px;
+}
+
+.reveal .cockpit-demo-frame {
+  height: 685px;
+}
+
+.reveal .kpi-level, .reveal .feedback-return,
+.reveal .pressure-card > p, .reveal .operational-step > p,
+.reveal .mandate-definition strong, .reveal .synesis-integration strong {
+  font-size: 0.55em;
+}
+
+.reveal .kpi-level small, .reveal .external-provider a {
+  font-size: 0.9em;
+}
+
+.reveal .feedback-gate small, .reveal .feedback-core small,
+.reveal .feedback-surface small, .reveal .cfo-questions i,
+.reveal .pressure-card span, .reveal .operational-step span,
+.reveal .mandate-constraints i, .reveal .operational-principles i,
+.reveal .synesis-integration span, .reveal .synesis-integration small {
+  font-size: 0.46em;
+}
+
+.reveal .pressure-card > strong, .reveal .operational-step > strong {
+  font-size: 0.65em;
+}
+
+.reveal .operational-entry, .reveal .operational-principles,
+.reveal .pressure-grid, .reveal .mandate-frame {
+  max-width: 1500px;
+}
+
+.reveal .pressure-card {
+  min-height: 225px;
+}
+
+.reveal .feedback-return {
+  max-width: 1250px;
+  margin-left: 0;
+}
+
+.reveal .mandate-question p, .reveal .culture-punchline p,
+.reveal [class$="-punchline"] > p {
+  max-width: none;
+}
+
+@media screen {
+  .reveal .footer {
+    left: 48px;
+    width: auto;
+    max-width: calc(100% - 360px);
+  }
+
+  .reveal .footer p {
+    white-space: nowrap;
+  }
+
+  .reveal .golden-rings {
+    width: 560px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .reveal .footer {
+    background-size: 96px auto;
+    padding-left: 0;
+    width: 100px;
+    max-width: none;
+  }
+
+  .reveal .footer p, .reveal::after {
+    display: none;
+  }
+}
+
+// Reveal positions centered slides before print styles and fonts take effect.
+// Anchor the cover and chapter headings to their approved 1696 × 954 canvas.
+@media print {
+  .pdf-page #title-slide { top: 99.5px !important; }
+  .pdf-page .title-slide { top: 383px !important; }
+  .pdf-page .title-slide:has(.section-subtitle) { top: 300.5px !important; }
+  .pdf-page #act-4-consulting-entry { top: 340px !important; }
+  .pdf-page #ecosystem-extensions { top: 344px !important; }
+  .pdf-page #act-5-vision { top: 426.5px !important; }
 }
