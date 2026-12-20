@@ -53,7 +53,22 @@ jobs:
       - name: Compare published presentation with approved screenshots
         if: ${{ !cancelled() && steps.docs.outcome == 'success' }}
         working-directory: dist/presentations/protopipe-enterprise-pitch
-        run: python scripts/check_web.py --site ../../../site/pitch --compare tests/web-approved
+        # Use the same Chromium build family and font rasterizer as the reviewed images.
+        run: |
+          mkdir -p _site/web-diffs
+          docker run --rm \
+            --volume "$PWD/scripts:/deck/scripts:ro" \
+            --volume "$PWD/tests:/deck/tests:ro" \
+            --volume "$GITHUB_WORKSPACE/site/pitch:/deck/site:ro" \
+            --volume "$PWD/_site/web-diffs:/deck/_site/web-diffs" \
+            --workdir /deck --env GITHUB_ACTIONS=true \
+            python:3.12-slim-trixie sh -ec '
+              apt-get update
+              apt-get install -y --no-install-recommends chromium fonts-liberation fonts-dejavu-core fonts-dejavu-mono
+              python -m pip install --no-cache-dir -r tests/requirements.txt
+              chromium --version
+              python scripts/check_web.py --site site --compare tests/web-approved
+            '
       - name: Upload layout diagnostics
         if: failure()
         uses: actions/upload-artifact@v4

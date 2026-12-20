@@ -1,6 +1,5 @@
 """Exercise the live Reveal deck and optionally capture candidate screenshots."""
 import argparse
-import base64
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -25,40 +24,14 @@ class SilentHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def diagnose(page, actual, number):
-    """Expose text metrics on the runner when a screenshot changes."""
-    session = page.context.new_cdp_session(page)
-    session.send("DOM.enable")
-    session.send("CSS.enable")
-    root = session.send("DOM.getDocument")["root"]["nodeId"]
-    node = session.send("DOM.querySelector", {
-        "nodeId": root, "selector": "section.present > p",
-    })["nodeId"]
-    if node:
-        fonts = session.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
-        rect = page.evaluate("""() => {
-            const p = Reveal.getCurrentSlide().querySelector('p')
-            const style = getComputedStyle(p)
-            const rect = p.getBoundingClientRect()
-            return [rect.x, rect.y, rect.width, rect.height, style.font, style.lineHeight]
-        }""")
-        print(f"::notice title=Slide {number} metrics::{fonts} {rect}", flush=True)
-    session.detach()
-    if number == 17:
-        crop = BytesIO()
-        actual.crop((40, 440, 620, 535)).convert("L").save(crop, format="PNG")
-        encoded = base64.b64encode(crop.getvalue()).decode()
-        print(f"::notice title=Slide 17 crop::{encoded}", flush=True)
-
-
 def exercise(browser, url, width, height, *, candidate=None, reference=None):
     page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
 
     def check_image(response):
-        if response.request.resource_type == "image" and not response.ok:
-            errors.append(f"Image load failed: {response.url}")
+        if response.request.resource_type == "image" and not response.ok and response.status != 304:
+            errors.append(f"Image load failed ({response.status}): {response.url}")
 
     page.on("response", check_image)
     page.goto(url, wait_until="domcontentloaded")
@@ -97,8 +70,6 @@ def exercise(browser, url, width, height, *, candidate=None, reference=None):
                     error = compare_image(actual, reference / filename, SITE / "web-diffs")
                     if error:
                         errors.append(error)
-                        if number in (17, 18, 37):
-                            diagnose(page, actual, number)
     page.keyboard.press("ArrowLeft")
     page.wait_for_function("name => Reveal.getCurrentSlide().id === name", arg=ids[-2], timeout=5000)
     page.close()
