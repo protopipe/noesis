@@ -1,32 +1,93 @@
-## Choosing a framework {.divider}
+## Where existing tools take you {.divider}
 
-<p class="act-label">Act IX</p>
-<p class="lead">What does your team need to protect, and which work will it still own?</p>
+<p class="act-label">Act IV</p>
+<p class="lead">Give each approach the same checkout promises and the same failures. Look at what it checks, where evidence goes and what the team still has to connect.</p>
 
-## What can each approach verify? {.compact}
+## Compare the same promises and the same failures {.compact}
 
-<p class="lead">Use the same checkout rule and ask the same questions of every approach.</p>
+<div class="cols three">
+<div class="panel gold"><span class="label">Late exception</span><h3>Keep the scope narrow</h3><p>Standard checkout still confirms within 3 s. Only invoice checkout gets the new 5 s final-confirmation limit. Introduce a bug that lets a standard checkout exceed 3 s.</p></div>
+<div class="panel mint"><span class="label">Side effect</span><h3>Keep the agreed price</h3><p>Confirm at €100, change the catalog to €120 and check the order and delivery note. Restore the live lookup to see which check catches the error.</p></div>
+<div class="panel"><span class="label">Refactor</span><h3>Keep the same proof</h3><p>Replace the implementation. Rerun the price and timing scenarios with their original expectations, and record which adapters and tests had to change.</p></div>
+</div>
+<p class="take">For each task, record the time to the first useful failure, the artifacts people and agents had to read, and who could act on the result.</p>
+
+## Specmatic makes a boundary independently testable
+
+<p class="lead">A contract such as OpenAPI describes the shape and behavior of a service interface. Specmatic can derive a mock from it for a consumer and run contract tests against the provider.</p>
+<div class="cols three">
+<div class="panel mint"><span class="label">Shared contract</span><h3>Agree on the interface</h3><p>Catalog, Checkout and Logistics can use contracts to agree on fields and responses. A mock lets a consumer exercise its code before the provider is ready.</p></div>
+<div class="panel gold"><span class="label">Provider check</span><h3>Verify the boundary</h3><p>A provider contract test reports mismatches at the interface. It can be a release requirement when one team changes a service another team relies on.</p></div>
+<div class="panel"><span class="label">Suggested extension</span><h3>Check the purchase over time</h3><p>Run the shared checkout scenario in CI. Add a separate dependency or trace check for forbidden live lookups. Attach both results to the release.</p></div>
+</div>
+<p class="take">Start with Specmatic when the main risk is a service boundary. Add journey checks for guarantees that span several calls or teams.</p>
+<p class="refs"><a href="https://github.com/specmatic/specmatic/blob/e455804c92c234e835508cafb391a3776606e932/README.md">Specmatic · Contract testing and mocking</a></p>
+
+## Specmatic in practice · The Order API
+
+<p class="lead">The public Java Order API takes its machine-readable contract from a shared repository. Its version-five OpenAPI file spans 575 lines across five paths.</p>
+<div class="cols two">
+<div class="panel gold"><span class="label">Contract</span><h3>Read an order</h3><p><code>GET /orders/{id}</code> returns a required status. Allowed values include <code>fulfilled</code>, <code>pending</code> and <code>cancelled</code>.</p></div>
+<div class="panel mint"><span class="label">Test configuration</span><h3>Exercise the running service</h3><p>The configuration points the test at the contract and the service. Specmatic exercises the declared requests and responses.</p></div>
+</div>
+<p class="take">A compatible order response is useful evidence. The proposed checkout extension would also check that the confirmed price survives a catalog update.</p>
+<p class="refs"><a href="https://github.com/specmatic/specmatic-order-contracts/blob/8db628c0addcada787a47f9c728530431e4faed7/io/specmatic/examples/store/openapi/api_order_v5.yaml">Order API contract</a> · <a href="https://github.com/specmatic/specmatic-order-api-java/blob/70bea1a2807eaaffa430a2dd0d1664c0af1a4f11/specmatic.yaml">Service test configuration</a></p>
+
+## OpenSpec makes the change to a promise reviewable {.compact}
+
+<p class="lead">Start with the affected capability and propose a focused change to the accepted specification.</p>
+<div class="cols three">
+<div class="panel gold"><span class="label">Baseline → delta</span><h3>Make the exception explicit</h3><p>Use <code>MODIFIED</code> to scope the original 3 s rule to standard checkout. Add the invoice scenario and its 5 s limit in the same change. Adding an exception beside an unchanged universal rule leaves conflicting text.</p></div>
+<div class="panel mint"><span class="label">Tool and agent review</span><h3>Review the change</h3><p><code>openspec validate</code> checks the delta format. Optional <code>/opsx:verify</code> asks the agent to look for implementation evidence and report gaps.</p></div>
+<div class="panel"><span class="label">Suggested extension</span><h3>Exercise both payment paths</h3><p>Run the shared timed scenario in Cucumber, locally and in CI. Link the result to the rule version and change ID, then archive the delta so it updates the accepted specification.</p></div>
+</div>
+<p class="take">On failure, that link tells the team which proposal and promise to revisit. It takes a maintained convention or integration to keep the link current.</p>
+<p class="refs"><a href="https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/docs/concepts.md#delta-specs">Change deltas</a> · <a href="https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/docs/commands.md">Verification workflow</a></p>
+
+## OpenSpec in practice · A preset change carries scenarios
+
+<p class="lead">OpenSpec uses its own workflow for reusable project presets. The example specification contains seven requirements and 47 scenarios.</p>
+<div class="cols two">
+<div class="panel gold"><span class="label">Proposed behavior</span><h3>Link a preset from a repository</h3><p>After <code>openspec preset add</code>, the project configuration records the repository, commit and selected preset.</p></div>
+<div class="panel mint"><span class="label">Different evidence</span><h3>Inspect the delta and run the command</h3><p>Validation can flag scenarios a modified requirement would drop. A behavior test checks the configuration produced by the command.</p></div>
+</div>
+<p class="take">The same split applies to checkout. Review the new wording in the delta and run the scenario to see whether a standard checkout still meets 3 s.</p>
+<p class="refs"><a href="https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/openspec/changes/add-presets/specs/cli-preset/spec.md">Preset command change</a> · <a href="https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/openspec/specs/cli-validate/spec.md">Validation rules</a></p>
+
+## AIUP links a use-case rule to its test {.compact}
+
+<p class="lead">AI Unified Process gives teams a use case, named business rules and linked architecture views. A rule ID helps a reviewer follow one decision into code.</p>
+<div class="cols two">
+<div class="panel gold"><span class="label">In practice · PetClinic</span><h3>A visit defaults to today</h3><p>The Markdown use case defines <code>BR-002</code>. A Java test references the ID and separately asserts the field default and the recorded visit date.</p></div>
+<div class="panel mint"><span class="label">Suggested checkout extension</span><h3>Bind the promise to the check</h3><p>Give the invoice exception its scope and owner in the use case. Link the architecture impact. Use a shared executable scenario for both payment paths and attach the result to the rule version.</p></div>
+</div>
+<p class="take">A rule ID helps locate the test. Each role still needs a view of what it owns, and the team must review whether the separately written assertion checks the current rule.</p>
+<p class="refs"><a href="https://github.com/AI-Unified-Process/petclinic/blob/5ecf1c9e00fe3f1ee6a8721626e6bed122781794/docs/use_cases/UC-009-book-visit-for-pet.md#br-002-default-date">PetClinic use case</a> · <a href="https://github.com/AI-Unified-Process/petclinic/blob/5ecf1c9e00fe3f1ee6a8721626e6bed122781794/src/test/java/ai/unifiedprocess/petclinic/visit/ui/UC009BookVisitForPetTest.java#L44-L73">Linked Java test</a></p>
+
+## Where does a failed check lead? {.compact}
+
+<p class="lead">A result becomes useful across roles when it points to the promise, version and person that can act on it.</p>
 <table>
-<thead><tr><th>Approach</th><th>What carries the rule?</th><th>What does a tool check?</th><th>What must the team supply?</th></tr></thead>
+<thead><tr><th>Starting point</th><th>Default route for feedback</th><th>Connection the team needs for checkout</th></tr></thead>
 <tbody>
-<tr><td>AIUP</td><td>Use case and rule ID</td><td>Linked tests run their coded assertions.</td><td>Write and maintain the assertion that represents the rule.</td></tr>
-<tr><td>OpenSpec</td><td>Capability spec and change delta</td><td>The validator checks the structure and consistency of the change.</td><td>Connect the agreed scenario to a test that exercises the checkout.</td></tr>
-<tr><td>Specmatic</td><td>Shared API contract</td><td>Generated tests check whether a service conforms to the contract.</td><td>Specify and test what must hold across calls and services.</td></tr>
-<tr><td>Protopipe pilot</td><td>Owned rule and executable scenario</td><td>The runner checks the accepted amount after a catalog change.</td><td>Maintain the bindings and decide which checks block release.</td></tr>
+<tr><td>Specmatic</td><td>Contract failure → interface and mismatch</td><td>Cross-service scenario → versioned purchase promise and the teams owning its steps</td></tr>
+<tr><td>OpenSpec</td><td>Validation issue → specification change</td><td>Failed CI assertion → affected rule and change, with both payment paths visible</td></tr>
+<tr><td>AIUP</td><td>Linked test → named business rule</td><td>Review that the current assertion and architecture boundary still match the rule</td></tr>
+<tr><td>Protopipe pilot</td><td>Scenario result → rule, variant and release</td><td>Maintain the bindings and links, and decide who may clear a failed gate</td></tr>
 </tbody>
 </table>
-<p class="take">Choose for the risk. These approaches can complement one another.</p>
+<p class="take">Run the same real journey for every approach. Check whether the result reaches someone who can decide and act.</p>
 
-## What happens when we change the implementation? {.compact}
+## What survives a refactor? {.compact}
 
-<p class="lead">Ask what has to be read again, who owns that work, and what evidence can survive a redesign.</p>
+<p class="lead">Keep the price and timing promises fixed. Change the implementation and record what a developer or AI agent needs to carry forward.</p>
 <table>
-<thead><tr><th>Approach</th><th>What does the agent read?</th><th>What survives?</th><th>What must be rechecked?</th></tr></thead>
+<thead><tr><th>Starting point</th><th>Context worth preserving</th><th>Work the refactor still needs</th></tr></thead>
 <tbody>
-<tr><td>AIUP</td><td>Affected use case, rules and model</td><td>Domain language and rule IDs</td><td>Links from each revised assertion to the intended behavior</td></tr>
-<tr><td>OpenSpec</td><td>Current spec and focused delta</td><td>Agreed behavior and cases</td><td>Consistency of the delta and coverage in external tests</td></tr>
-<tr><td>Specmatic</td><td>Contract and affected examples</td><td>Contract and generated checks</td><td>Conformance of the new service and the whole checkout journey</td></tr>
-<tr><td>Protopipe pilot</td><td>Owned rule, relevant interfaces and failed check</td><td>Executable specification and its business motivation</td><td>Bindings and dependency rules against the new implementation</td></tr>
+<tr><td>Specmatic</td><td>Published interface, examples and affected consumers</td><td>Rerun provider/consumer checks and the time-sequence scenario</td></tr>
+<tr><td>OpenSpec</td><td>Current capability, relevant delta and linked checks</td><td>Keep the promise and rerun the bound test. Record technical work in design and tasks.</td></tr>
+<tr><td>AIUP</td><td>Affected use case, rule IDs and architecture decisions</td><td>Review the impacted model and the code behind the assertions</td></tr>
+<tr><td>Protopipe pilot</td><td>Owned rule, executable scenario and failed step</td><td>Update the adapters and recheck behavior and prohibited dependencies</td></tr>
 </tbody>
 </table>
-<p class="take">Run the same checks before and after the refactoring. Record any test or assertion that had to change.</p>
+<p class="take">Test the fit for agile delivery with a small revision, for DevOps with a fast release check, and for enterprise teams with independently owned boundaries.</p>

@@ -74,3 +74,7 @@
   table { font-size: 25px; }
   table th, table td { padding: 12px 15px; }
 }
+
+.reveal .slides section:is(#case-timing-before, #case-timing-after) .connections > div {
+  min-height: 172px;
+}

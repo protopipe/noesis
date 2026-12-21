@@ -1,7 +1,7 @@
 ## The wider framework landscape {.divider}
 
 <p class="act-label">Appendix</p>
-<p class="lead">The original qualitative comparison covers seven tools. Use it to find candidates to investigate.</p>
+<p class="lead">The source discussion surveys seven tools. These qualitative judgments give background for the checkout comparison.</p>
 
 ## How the discussion assessed the seven frameworks {.compact}
 

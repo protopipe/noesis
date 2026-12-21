@@ -1,4 +1,4 @@
-# Choosing a framework for AI-assisted delivery
+# From strategy to executable evidence
 
 Extract the ZIP and open `index.html` in a browser. Use the arrow keys to move through the slides or press Escape to open the slide overview. Keep the folders together so the presentation can load its styles, scripts and images.
 

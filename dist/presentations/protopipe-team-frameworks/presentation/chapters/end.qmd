@@ -1,19 +1,82 @@
-## Hypothetical Example · A one-sprint trial
+## A verified release still has to earn its place {.divider}
 
-<p class="lead">Pick your current workflow and one candidate for the same checkout change. Give each team the same starting code, rule, model and time budget.</p>
-<div class="cols three">
-<div class="panel"><span class="label">Business and Architecture</span><h3>Set two checks</h3><p>After confirmation at €100 and a catalog change to €120, both outputs must retain €100. Order history and the delivery note may not call Catalog for pricing.</p></div>
-<div class="panel"><span class="label">Development and AI agent</span><h3>Compare the work</h3><p>Record clarifications, artifacts read and changed, and time to the first failing check. Count token inputs and outputs across all attempts. Rerun the checks after refactoring.</p></div>
-<div class="panel"><span class="label">Independent review</span><h3>Try two faults</h3><p>Restore the live lookup after the price changes. Then make it return €100 and show that a separate dependency check still catches the forbidden call.</p></div>
+<p class="act-label">Act V · From release to decision</p>
+<p class="lead">The release check tells us whether a variant keeps its promises. An experiment tells us whether offering it helps customers and the business.</p>
+<p class="take">Keep both results tied to the version that produced them.</p>
+
+## Augmented Strategy gives the experiment a decision
+
+<p class="lead">Hypothetical example. The Product Owner expects an early “Credit check in progress” message to reduce abandonment during invoice checkout.</p>
+
+<div class="flow">
+<div><span class="label">Product Owner</span><h3>Set the hypothesis</h3><p>Compare completed invoice orders per eligible checkout. Both groups can pay by invoice.</p></div>
+<div><span class="label">Architecture and development</span><h3>Set the boundaries</h3><p>Preserve the agreed price and credit approval before dispatch. Agree on timing, stop conditions and rollback before exposure.</p></div>
+<div><span class="label">Product Owner</span><h3>Name the decision</h3><p>Promote, revise or stop the variant after reviewing the agreed measures and guardrails.</p></div>
 </div>
-<p class="take">Require evidence for both checks before comparing time, upkeep and total tokens per verified change.</p>
 
-## What would count as a good answer? {.use-case}
+<p class="take">Product and architecture decide. The AI pair can explore options, draft scenarios and implement within the agreed boundaries.</p>
+<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#process-transition-artifacts">Business presentation · Process Transition Artifacts</a></p>
+
+## Only invoice checkout enters the experiment {.compact}
+
+<p class="lead">Hypothetical example. Compare the approved synchronous invoice flow with a candidate that acknowledges the request while the credit check runs.</p>
+
+<table>
+<thead><tr><th>Path</th><th>Visible promise</th><th>Required before exposure</th></tr></thead>
+<tbody>
+<tr><td>Other payment methods</td><td>Final confirmation within 3 s.</td><td>The invoice exception leaves these flows unchanged.</td></tr>
+<tr><td>Invoice control</td><td>Final decision within 5 s.</td><td>Dispatch waits for approval. The agreed price stays fixed.</td></tr>
+<tr><td>Invoice candidate</td><td>Pending status within 3 s. Final decision within 5 s in this trial.</td><td>Only timely approval authorizes dispatch. Late or repeated replies cannot duplicate the order or change its price.</td></tr>
+</tbody>
+</table>
+
+<p class="take">Test each version against its own timing promise and the shared price and dispatch rules. The comparison measures the effect of the pending flow with invoice payment available in both groups.</p>
+
+## The platform assigns a variant before rendering {.compact}
+
+<p class="lead">The experiment platform routes eligible buyers to a versioned variant. Each artifact can be checked against its own contract.</p>
+
+<div class="flow">
+<div><span class="label">Assignment</span><h3>Composer selects</h3><p>Once invoice is selected, choose a version before rendering the invoice flow. Other payment methods stay outside the experiment.</p></div>
+<div><span class="label">Rendering</span><h3>RFA displays</h3><p>A Render Function Artifact produces the price summary from explicit inputs. Identical inputs produce identical output.</p></div>
+<div><span class="label">Interaction</span><h3>IFA reacts</h3><p>An Interactive Function Artifact responds to events and updates the displayed status. Checkout owns credit approval and order state.</p></div>
+</div>
+
+<p class="take">Version assignment and render overrides are documented platform mechanisms. The integrated invoice experiment and its release gate are proposed pilot work.</p>
+<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#composer-architecture-as-an-experiment-system">Business presentation · Composer</a> · <a href="https://github.com/protopipe/protopipe-ui-composition-platform/blob/fed30f44c04fb3a16e3698b16c0a34bf517e4f08/doc/adr/0013-distinguish-render-and-interactive-ui-artifacts.md">Artifact contracts</a> · <a href="https://github.com/protopipe/protopipe-ui-composition-platform/blob/fed30f44c04fb3a16e3698b16c0a34bf517e4f08/tests/bdd/features/boundedcontext/composer/02-experiment/rfa-overrides.feature">Executable override example</a></p>
+
+## Reality must flow back to the decision
+
+<p class="lead">The dashboard links observed outcomes to the experiment, the assigned version and the owner of the decision.</p>
+
+<div class="flow">
+<div><span class="label">Observe</span><h3>Collect signals</h3><p>Completion and abandonment, time to pending and final decision, unresolved cases and overdue invoices after enough time has passed.</p></div>
+<div><span class="label">Attribute</span><h3>Compare versions</h3><p>Review results by assigned group with denominators and uncertainty. Keep business outcomes visible alongside operational failures.</p></div>
+<div><span class="label">Decide</span><h3>Update the plan</h3><p>Check the agreed thresholds. Stop exposure when a guardrail is breached. Record the decision and the next hypothesis.</p></div>
+</div>
+
+<p class="take">Release evidence shows whether a variant kept its promises. Outcome evidence shows whether it earned a wider rollout.</p>
+<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#reality-must-flow-back">Adapted from the business presentation · Reality Must Flow Back</a></p>
+
+## Run the same release challenge with every candidate {.compact}
+
+<p class="lead">Hypothetical pilot. Use one team, the same checkout code and rule, the same model and time budget, and the same Cucumber scenario and release gate for each candidate.</p>
+
+<div class="cols three">
+<div class="panel"><span class="label">Candidate setups</span><h3>Hold the evidence fixed</h3><p>Give Specmatic, OpenSpec and AIUP the same Cucumber checks in CI. Use the same gate with Protopipe's linked rule and evidence.</p></div>
+<div class="panel"><span class="label">Two deliberate defects</span><h3>Make both checks fail</h3><p>Restore a live lookup that returns €120 instead of €100. Then make that lookup return €100 and see whether an independent dependency check still blocks it.</p></div>
+<div class="panel"><span class="label">Measured difference</span><h3>Record the work</h3><p>Track time to a useful failure, artifacts read and edited, test and review attempts, and total tokens and credits per verified change. Separate setup from repeat work.</p></div>
+</div>
+
+<p class="take">Require both defects to be caught and the original suite to pass after a refactor. Test a smaller local model separately against the same criteria.</p>
+
+## Choose the smallest workflow that closes your gap {.compact}
 
 <div class="rows">
-<div><strong>01–02 · Getting started</strong><p>Start with one owner, one outcome and one small change. Show the rules and contracts it affects.</p></div>
-<div><strong>03–04 · Delegating work</strong><p>Show what the agent read. Restore the defect and demonstrate which check would block release.</p></div>
-<div><strong>05–06 · Working across teams</strong><p>Trace the business decision to its versioned evidence. Show who decides to release a variant and which guarantees it must keep.</p></div>
-<div><strong>07–08 · Keeping the evidence</strong><p>Refactor or migrate the service. Run the original business scenario again and explain which bindings had to change.</p></div>
+<div><strong>API boundaries are the main risk</strong><p>Start with Specmatic. Add a shared journey scenario if the promise spans calls, time or teams.</p></div>
+<div><strong>Change scope and review are the main risk</strong><p>Start with OpenSpec. Bind executable scenarios to changes and preserve evidence in CI.</p></div>
+<div><strong>Requirements and architecture need traceability</strong><p>Consider AIUP. Check how each role finds its own rules and how tests stay aligned with them.</p></div>
+<div><strong>Decisions keep losing their connection to releases and outcomes</strong><p>Pilot Protopipe on one versioned rule, one release gate and one measurable experiment. Compare recurring work at the same evidence threshold.</p></div>
 </div>
-<p class="quote">Choose the workflow that lets your team verify the promise after each change with the least recurring work.</p>
+
+<p class="take">A team should be able to show which version kept the promise, what it achieved and who will act on that evidence.</p>

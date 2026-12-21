@@ -1,13 +1,11 @@
 ---
-title: Choosing a framework for AI‑assisted delivery
-subtitle: How much do teams and AI agents need to know to change software safely?
+title: From strategy to executable evidence
+subtitle: Where Protopipe and spec-driven workflows help teams change software safely
 ---
 
 {{< include chapters/field.qmd >}}
 
 {{< include chapters/changes.qmd >}}
-
-{{< include chapters/story.qmd >}}
 
 {{< include chapters/choice.qmd >}}
 

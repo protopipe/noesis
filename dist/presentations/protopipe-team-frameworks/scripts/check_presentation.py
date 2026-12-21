@@ -27,7 +27,7 @@ from compare_images import compare_image
 
 
 def check_diagrams(page, *, printing=False):
-    """Keep the shared workflow key and both timing maps legible and stable."""
+    """Verify the two process maps and keep both timing diagrams stable."""
     if not printing:
         page.wait_for_function("window.Reveal && Reveal.isReady()")
         page.evaluate("Reveal.configure({transition:'none', backgroundTransition:'none'})")
@@ -36,20 +36,18 @@ def check_diagrams(page, *, printing=False):
         const issues = [];
         const maps = [];
         const slides = Reveal.getSlides();
-        const workflows = slides.filter(s => s.querySelector('.lanes5'));
-        if (workflows.length !== 4) issues.push('Expected AIUP, OpenSpec, Specmatic and Protopipe workflows');
+        const processMaps = document.querySelectorAll('.bpm-stack11 figure');
+        if (processMaps.length !== 2 || [...processMaps].some(figure => {
+            const image = figure.querySelector('img');
+            return !image?.alt || !image.complete || !image.naturalWidth ||
+                !figure.querySelector('figcaption')?.textContent.trim();
+        })) issues.push('Expected two loaded process maps with captions and text alternatives');
         for (const slide of slides) {
-            const diagram = slide.querySelector('.lanes5, .connections');
+            const diagram = slide.querySelector('.connections');
             if (!diagram) continue;
             if (!printing) Reveal.slide(slides.indexOf(slide));
             const origin = slide.getBoundingClientRect();
-            if (diagram.matches('.lanes5')) {
-                const roles = Array.from(diagram.querySelectorAll('.lane5'), e => e.innerText);
-                if (roles.join('/') !== 'Business/Architecture/Developer/AI agent' ||
-                    !diagram.querySelector('path[stroke-dasharray]') || !diagram.querySelector('.gate5'))
-                    issues.push(slide.id + ' missing role, dependency or check');
-            }
-            for (const node of diagram.querySelectorAll('.step5, .connections > div')) {
+            for (const node of diagram.querySelectorAll(':scope > div')) {
                 // Measure text only. The arrows intentionally extend beyond each node.
                 const box = node.getBoundingClientRect();
                 const range = document.createRange();
@@ -64,7 +62,7 @@ def check_diagrams(page, *, printing=False):
                     }
                 }
             }
-            if (/The three-second limit fails|Raise the limit to five seconds/.test(slide.querySelector('h2').innerText)) {
+            if (['case-timing-before', 'case-timing-after'].includes(slide.id)) {
                 maps.push(Array.from(diagram.children, node => {
                     const r = node.getBoundingClientRect();
                     return [r.left - origin.left, r.top - origin.top, r.width, r.height].map(Math.round);

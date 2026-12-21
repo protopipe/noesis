@@ -1,0 +1,34 @@
+// Paired process maps adapted from "Purpose and Culture at Runtime".
+.reveal .slides section.bpm11 {
+  .lead { margin-bottom: 23px; }
+
+  .bpm-stack11 {
+    display: grid;
+    gap: 16px;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin: 0 0 5px;
+    font-size: 22px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .oneway11 { color: var(--rose); }
+  .return11 { color: var(--mint); }
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    max-height: 252px;
+    margin: 0;
+  }
+
+  .refs { margin-top: 15px; }
+}
