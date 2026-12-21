@@ -12,13 +12,13 @@ PRESENTATIONS = (
      "Strategy, hypothesis and experiment alongside Specmatic, OpenSpec and AIUP."),
 )
 RUNTIME_ASSETS = (
-    "assets/**/*.svg",
+    "assets/diagrams/*.svg",
+    "assets/images/*.svg",
+    "assets/logos/*.svg",
     "assets/mockups/ProtopipeCockpit.html",
     "assets/mockups/strategy-detail.html",
     "site_libs/**/*.js",
     "site_libs/**/*.css",
-    "site_libs/**/*.woff*",
-    "site_libs/**/*.ttf",
     "site_libs/revealjs/plugin/notes/speaker-view.html",
 )
 
@@ -31,7 +31,11 @@ def add_presentation(files, config, route, slug):
         files.append(File.generated(config, pdf, abs_src_path=str(output / pdf)))
     if not (output / DECK).is_file():
         return
-    for pattern in (DECK, *RUNTIME_ASSETS):
+    patterns = (DECK, *RUNTIME_ASSETS)
+    if route == "sdd":
+        patterns += ("assets/*.svg", "assets/business-originals/*.svg",
+                     "site_libs/**/*.woff*", "site_libs/**/*.ttf")
+    for pattern in patterns:
         for path in output.glob(pattern):
             if path.is_file() and path.resolve().is_relative_to(output.resolve()):
                 url = f"{route}/{path.relative_to(output).as_posix()}"
