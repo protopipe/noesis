@@ -1,0 +1,19 @@
+## Hypothetical Example · A one-sprint trial
+
+<p class="lead">Pick your current workflow and one candidate for the same checkout change. Give each team the same starting code, rule, model and time budget.</p>
+<div class="cols three">
+<div class="panel"><span class="label">Business and Architecture</span><h3>Set two checks</h3><p>After confirmation at €100 and a catalog change to €120, both outputs must retain €100. Order history and the delivery note may not call Catalog for pricing.</p></div>
+<div class="panel"><span class="label">Development and AI agent</span><h3>Compare the work</h3><p>Record clarifications, artifacts read and changed, and time to the first failing check. Count token inputs and outputs across all attempts. Rerun the checks after refactoring.</p></div>
+<div class="panel"><span class="label">Independent review</span><h3>Try two faults</h3><p>Restore the live lookup after the price changes. Then make it return €100 and show that a separate dependency check still catches the forbidden call.</p></div>
+</div>
+<p class="take">Require evidence for both checks before comparing time, upkeep and total tokens per verified change.</p>
+
+## What would count as a good answer? {.use-case}
+
+<div class="rows">
+<div><strong>01–02 · Getting started</strong><p>Start with one owner, one outcome and one small change. Show the rules and contracts it affects.</p></div>
+<div><strong>03–04 · Delegating work</strong><p>Show what the agent read. Restore the defect and demonstrate which check would block release.</p></div>
+<div><strong>05–06 · Working across teams</strong><p>Trace the business decision to its versioned evidence. Show who decides to release a variant and which guarantees it must keep.</p></div>
+<div><strong>07–08 · Keeping the evidence</strong><p>Refactor or migrate the service. Run the original business scenario again and explain which bindings had to change.</p></div>
+</div>
+<p class="quote">Choose the workflow that lets your team verify the promise after each change with the least recurring work.</p>

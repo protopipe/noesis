@@ -1,0 +1,223 @@
+## What must the next change preserve? {.divider}
+
+<p class="act-label">Act I</p>
+<p class="lead">Your team uses AI to change an existing product. How will you know the change still keeps the promises customers and other teams rely on?</p>
+
+## Three questions before choosing a framework
+
+<div class="cols three">
+<div class="panel"><span class="label">Product Owners</span><h3>What can we promise?</h3><p>Which customer outcome must the change preserve? What evidence would tell us whether to release it?</p></div>
+<div class="panel mint"><span class="label">Scrum Masters</span><h3>Who can decide?</h3><p>When two teams interpret a rule differently, who can resolve it and how does the decision reach both teams?</p></div>
+<div class="panel gold"><span class="label">AI-agent architects</span><h3>What does the agent need?</h3><p>Which decisions and dependencies belong in the task context so the agent can change one part safely?</p></div>
+</div>
+<p class="take">Follow one checkout from its first purchase through rule changes, a pricing failure and a technology migration.</p>
+
+## What Spec-Driven Development means here
+
+<p class="lead">Spec-Driven Development (SDD) starts with an agreed description of what should happen. The versioned specification guides the change and gives reviewers a basis for checking it.</p>
+<div class="cols two">
+<div class="panel gold"><span class="label">Describe</span><h3>What should happen?</h3><p>Record the behavior, why it matters and one example the team can discuss. Name who can settle an open question.</p></div>
+<div class="panel mint"><span class="label">Verify</span><h3>How will we know?</h3><p>Choose what to observe. Make the check fail on an example of behavior that would break the rule.</p></div>
+</div>
+<p class="take">A use case describes a user's goal and the steps to reach it. A change delta records additions, replacements or removals relative to the current specification.</p>
+
+## Work one short loop
+
+<p class="lead">The team keeps coordination close to the work. Review the next slice, implement it, then use the result to decide what to change next.</p>
+<div class="flow">
+<div><span class="label">1 · Agree</span><h3>One useful outcome</h3><p>Name the owner and write an example the team can review.</p></div>
+<div><span class="label">2 · Bound</span><h3>One small change</h3><p>Identify affected contracts and gather the context the task needs.</p></div>
+<div><span class="label">3 · Check</span><h3>One trusted result</h3><p>Observe the failure or record a baseline, then run the check after implementation.</p></div>
+<div><span class="label">4 · Learn</span><h3>One next decision</h3><p>Review the release evidence and outcome. Update the spec when the intended behavior changes.</p></div>
+</div>
+<p class="take">If a rule changes mid-sprint, revise the example, rerun its check and revisit dependent decisions.</p>
+
+## What can a tool verify?
+
+<p class="lead">A specification can make a rule easier to discuss, easier to check, or both. The format and the checks determine what the team can verify.</p>
+<div class="rows">
+<div><strong>Written rule</strong><p>A person or model reads the description and can identify ambiguity. A developer still has to express the expected behavior in a test.</p></div>
+<div><strong>Structured change</strong><p>A validator can flag a malformed change or a missing scenario in a requirement that it replaces.</p></div>
+<div><strong>Executable example</strong><p>Bindings connect the steps in an example to real calls and observations. A test runner compares the observed result with the expected result.</p></div>
+<div><strong>Machine-readable contract</strong><p>A tool can check encoded guarantees such as field types and required values. The contract covers the promises it expresses.</p></div>
+</div>
+<p class="take">Ask which violation each check would catch. That makes the remaining review work visible.</p>
+
+## Hypothetical Example · Building our first checkout {.divider}
+
+<p class="act-label">Act II</p>
+<p class="lead">A shopper wants to buy one item for €100, confirm the order and receive it. Three teams share responsibility for that journey.</p>
+<p class="take">What does each team need to agree before development can start?</p>
+
+## Hypothetical Example · One purchase, three teams
+
+<p class="lead">Our greenfield store has one product and one payment method. The price has always been €100.</p>
+<div class="flow">
+<div><span class="label">Product Catalog</span><h3>Offer the item</h3><p>The catalog serves the current product price. Checkout and Logistics both read it synchronously.</p></div>
+<div><span class="label">Checkout</span><h3>Confirm the order</h3><p>The shopper accepts €100. The order screen reads the catalog again when the shopper returns.</p></div>
+<div><span class="label">Logistics</span><h3>Ship the item</h3><p>Logistics receives the order and product ID. It reads €100 from the catalog to print a priced delivery note.</p></div>
+</div>
+<p class="take">The first test passes. The shopper, the order screen and the delivery note all show €100.</p>
+
+## Hypothetical Example · The first checkout has a time limit
+
+<p class="lead">The first checkout must show order confirmation within 3 seconds. This rule applies from day one, alongside the €100 purchase.</p>
+<div class="cols">
+<div class="panel gold"><span class="label">Business</span><h3>Set the limit</h3><p>Show confirmation within 3 seconds of submitting the order.</p></div>
+<div class="panel"><span class="label">Architecture</span><h3>Define what to time</h3><p>Measure from submit to visible confirmation, including service calls.</p></div>
+<div class="panel mint"><span class="label">Developer</span><h3>Verify the limit</h3><p>Run the €100 checkout. Assert the agreed price and the time limit.</p></div>
+<div class="panel"><span class="label">AI agent</span><h3>Draft examples</h3><p>Express the agreed behavior and timing as acceptance scenarios.</p></div>
+</div>
+<p class="take">In the illustrative baseline, confirmation appears after 0.5 s. It passes the 3 s check.</p>
+
+## Where should the framework help?
+
+<p class="lead">The checkout gives us one shared case. These three approaches help at different points and can be used together.</p>
+<div class="cols three">
+<div class="panel gold"><span class="label">AI Unified Process</span><h3>Agree on a complex rule</h3><p>Follow a requirement into its use case, architecture and test. Ask who keeps the meanings aligned when a rule changes.</p></div>
+<div class="panel"><span class="label">OpenSpec</span><h3>Review a focused change</h3><p>Compare a proposed change with today's specification. Ask what validates the change and what tests the implementation.</p></div>
+<div class="panel mint"><span class="label">Specmatic</span><h3>Check a service boundary</h3><p>Use a shared interface contract to test the provider. Ask which guarantees must also hold across time or several services.</p></div>
+</div>
+<p class="take">For each approach, identify the artifact, what a tool checks and what a person or model still has to interpret.</p>
+
+## How to read the checkout workflows
+
+<p class="lead">Each diagram follows the €100 purchase under a 3 s confirmation limit. The swimlanes show who acts in this example.</p>
+<div class="cols three">
+<div class="panel"><span class="label">Solid arrow →</span><h3>Follow the work</h3><p>Read from left to right. Business decides on the promise, and Architecture helps turn it into explicit boundaries.</p></div>
+<div class="panel gold"><span class="label">Dashed arrow ⇢</span><h3>Trace an input</h3><p>A linked artifact informs another step. The lower line on a card names the document, code or result.</p></div>
+<div class="panel mint"><span class="label">Double border</span><h3>Find the check</h3><p>Look at what the automated check receives and what it can observe. Each diagram covers part of the checkout.</p></div>
+</div>
+<p class="take">The whole journey still needs a check of the €100 outcome and the 3 s budget across the services involved.</p>
+
+## AIUP · Hypothetical Example {.framework .wf5}
+
+<p class="lead">AIUP organizes the work around written use cases and architecture. A rule identifier can follow the requirement into the test.</p>
+
+```{=html}
+<div class="lanes5">
+<div class="lane5">Business</div>
+<div class="lane5">Architecture</div>
+<div class="lane5">Developer</div>
+<div class="lane5">AI agent</div>
+<svg aria-hidden="true" viewBox="0 0 1520 400">
+<path d="M405 50 H429 V350 H444" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M453 350 l-12 -7 v14 Z"/>
+<path d="M678 350 H702 V150 H717" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M726 150 l-12 -7 v14 Z"/>
+<path d="M951 150 H975 V350 H990" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M999 350 l-12 -7 v14 Z"/>
+<path d="M1224 350 H1248 V250 H1263" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M1272 250 l-12 -7 v14 Z"/>
+<path d="M566 189 V302" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M566 310 l-7 -10 h14 Z"/>
+<path d="M1112 89 V302" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M1112 310 l-7 -10 h14 Z"/>
+<path d="M1385 189 V202" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M1385 210 l-7 -10 h14 Z"/>
+</svg>
+<div class="step5 " style="left:181px;top:11px">Describe purchase<span>Requirements</span></div>
+<div class="step5 " style="left:454px;top:311px">Draft use case<span>Use case + rule IDs</span></div>
+<div class="step5 " style="left:727px;top:111px">Review boundaries<span>Architecture views</span></div>
+<div class="step5 " style="left:1000px;top:311px">Implement layers<span>Code + tests</span></div>
+<div class="step5 gate5" style="left:1273px;top:211px">Check the rule<span>JUnit report</span></div>
+<div class="step5 input5" style="left:454px;top:111px">Name concepts<span>Entity model</span></div>
+<div class="step5 input5" style="left:1000px;top:11px">Approve rules<span>Reviewed use case</span></div>
+<div class="step5 input5" style="left:1273px;top:111px">Check test scope<span>Layer choice</span></div>
+</div>
+<p class="key5"><b>→ Process</b>　 · 　<em>⇢ Required input</em>　 · 　Lower line = artifact　 · 　Double border = automated check</p>
+```
+
+<p class="take">AIUP helps the team find the rule and related context. A developer or agent translates the Markdown rule into executable test code.</p>
+<p class="refs"><a href="https://github.com/AI-Unified-Process/marketplace/blob/e083cf5462ab07483c6775971fc39fa31a13697f/aiup-core/skills/use-case-implement/SKILL.md#L296-L311">AIUP · Implementation context</a></p>
+
+## AIUP in source · A visit defaults to today
+
+<p class="lead">AIUP's PetClinic demo records this decision in a Markdown use case with 130 lines and seven business rules.</p>
+<div class="cols two">
+<div class="panel gold"><span class="label">Business rule in the use case</span><h3>BR-002 · Default date</h3><p>“If the user does not change the date field, the visit is recorded with today's date.”</p></div>
+<div class="panel mint"><span class="label">Separate Java test</span><h3>Assert the observed date</h3><p>A test annotation links <code>UC-009</code> and <code>BR-002</code>. Java checks that the field defaults to today and verifies that the new visit appears with today's date.</p></div>
+</div>
+<p class="take">The identifier helps find the test. Reviewers still need to confirm that its assertions express the current rule when the specification or implementation changes.</p>
+<p class="refs"><a href="https://github.com/AI-Unified-Process/petclinic/blob/5ecf1c9e00fe3f1ee6a8721626e6bed122781794/docs/use_cases/UC-009-book-visit-for-pet.md#br-002-default-date">PetClinic · use case and rule</a> · <a href="https://github.com/AI-Unified-Process/petclinic/blob/5ecf1c9e00fe3f1ee6a8721626e6bed122781794/src/test/java/ai/unifiedprocess/petclinic/visit/ui/UC009BookVisitForPetTest.java#L44-L73">Linked Java test</a></p>
+
+## OpenSpec · Hypothetical Example {.framework .wf5}
+
+<p class="lead">A proposal and a focused change to the specification give reviewers a small unit to approve.</p>
+
+```{=html}
+<div class="lanes5">
+<div class="lane5">Business</div>
+<div class="lane5">Architecture</div>
+<div class="lane5">Developer</div>
+<div class="lane5">AI agent</div>
+<svg aria-hidden="true" viewBox="0 0 1520 400">
+<path d="M405 50 H429 V350 H444" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M453 350 l-12 -7 v14 Z"/>
+<path d="M678 350 H702 V350 H717" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M726 350 l-12 -7 v14 Z"/>
+<path d="M951 350 H975 V250 H990" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M999 250 l-12 -7 v14 Z"/>
+<path d="M1224 250 H1248 V250 H1263" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M1272 250 l-12 -7 v14 Z"/>
+<path d="M839 89 V302" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M839 310 l-7 -10 h14 Z"/>
+<path d="M1112 189 V202" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M1112 210 l-7 -10 h14 Z"/>
+<path d="M1385 89 V202" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M1385 210 l-7 -10 h14 Z"/>
+</svg>
+<div class="step5 " style="left:181px;top:11px">Request checkout<span>Capability brief</span></div>
+<div class="step5 " style="left:454px;top:311px">Propose change<span>proposal.md</span></div>
+<div class="step5 " style="left:727px;top:311px">Add requirement<span>Change spec.md</span></div>
+<div class="step5 " style="left:1000px;top:211px">Review and apply<span>Tasks + code</span></div>
+<div class="step5 gate5" style="left:1273px;top:211px">Test and archive<span>Scenario results</span></div>
+<div class="step5 input5" style="left:727px;top:11px">Define scenario<span>€100 purchase</span></div>
+<div class="step5 input5" style="left:1000px;top:111px">Outline handoff<span>design.md</span></div>
+<div class="step5 input5" style="left:1273px;top:11px">Approve outcome<span>Scenario in spec</span></div>
+</div>
+<p class="key5"><b>→ Process</b>　 · 　<em>⇢ Required input</em>　 · 　Lower line = artifact　 · 　Double border = automated check</p>
+```
+
+<p class="take">The tool checks the structure of the specification change before it is merged. The team writes and runs a test for the described behavior.</p>
+<p class="refs"><a href="https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/docs/concepts.md#delta-specs">OpenSpec · Change proposals and delta specs</a></p>
+
+## OpenSpec in source · Add presets
+
+<p class="lead">OpenSpec uses its own workflow to document a change that adds reusable project presets. The command specification contains 274 lines, seven requirements and 47 scenarios.</p>
+<div class="cols two">
+<div class="panel gold"><span class="label">Scenario in the proposed change</span><h3>Link a preset from a repository</h3><p>When the user runs <code>openspec preset add</code> with a preset and repository, the project configuration records the repository, commit and selected preset.</p></div>
+<div class="panel mint"><span class="label">Tool validation</span><h3>Protect the specification</h3><p>For example, a check can flag a replacement of a requirement that would silently drop one of its earlier scenarios.</p></div>
+</div>
+<p class="take">The validation checks the written change. Testing the preset command also requires running it and observing the resulting configuration.</p>
+<p class="refs"><a href="https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/openspec/changes/add-presets/specs/cli-preset/spec.md">Preset command change</a> · <a href="https://github.com/Fission-AI/OpenSpec/blob/b63cc4fb9a9c57b3685d2189113107eefca8ffcb/openspec/specs/cli-validate/spec.md">Validation rules</a></p>
+
+## Specmatic · Hypothetical Example {.framework .wf5}
+
+<p class="lead">Checkout develops against a mock, a stand-in for Catalog built from the same interface contract that tests the real service.</p>
+
+```{=html}
+<div class="lanes5">
+<div class="lane5">Business</div>
+<div class="lane5">Architecture</div>
+<div class="lane5">Developer</div>
+<div class="lane5">AI agent</div>
+<svg aria-hidden="true" viewBox="0 0 1520 400">
+<path d="M405 50 H429 V150 H444" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M453 150 l-12 -7 v14 Z"/>
+<path d="M678 150 H702 V350 H717" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M726 350 l-12 -7 v14 Z"/>
+<path d="M951 350 H975 V250 H990" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M999 250 l-12 -7 v14 Z"/>
+<path d="M1224 250 H1248 V250 H1263" fill="none" stroke="#50e0cc" stroke-width="3"/><path fill="#50e0cc" d="M1272 250 l-12 -7 v14 Z"/>
+<path d="M566 211 V198" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M566 190 l-7 10 h14 Z"/>
+<path d="M1112 189 V202" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M1112 210 l-7 -10 h14 Z"/>
+<path d="M1385 189 V202" fill="none" stroke="#f6c56f" stroke-width="3" stroke-dasharray="6 4"/><path fill="#f6c56f" d="M1385 210 l-7 -10 h14 Z"/>
+</svg>
+<div class="step5 " style="left:181px;top:11px">Agree on price<span>€100 example</span></div>
+<div class="step5 " style="left:454px;top:111px">Specify price API<span>OpenAPI contract</span></div>
+<div class="step5 " style="left:727px;top:311px">Draft client*<span>Client code</span></div>
+<div class="step5 " style="left:1000px;top:211px">Call the mock<span>Consumer test</span></div>
+<div class="step5 gate5" style="left:1273px;top:211px">Test real service<span>Contract report</span></div>
+<div class="step5 input5" style="left:454px;top:211px">Choose examples<span>GET /products/1</span></div>
+<div class="step5 input5" style="left:1000px;top:111px">Publish contract<span>OpenAPI contract</span></div>
+<div class="step5 input5" style="left:1273px;top:111px">Share same API<span>OpenAPI contract</span></div>
+</div>
+<p class="key5"><b>→ Process</b>　 · 　<em>⇢ Required input</em>　 · 　Lower line = artifact　 · 　Double border = automated check</p>
+```
+
+<p class="take">*The agent can help write client code. Specmatic derives checks from the contract. Here it checks the declared response. Price history needs a separate scenario.</p>
+<p class="refs"><a href="https://github.com/specmatic/specmatic/blob/e455804c92c234e835508cafb391a3776606e932/README.md">Specmatic · Contract testing and mocking</a></p>
+
+## Specmatic in source · The Order API
+
+<p class="lead">The public Java order service takes its machine-readable contract from a shared repository. The version-five OpenAPI file spans 575 lines across five paths.</p>
+<div class="cols two">
+<div class="panel gold"><span class="label">Contract</span><h3>Read an order</h3><p><code>GET /orders/{id}</code> returns an order with a required status field. Its allowed values are <code>fulfilled</code>, <code>pending</code> and <code>cancelled</code>.</p></div>
+<div class="panel mint"><span class="label">Test configuration</span><h3>Exercise the service</h3><p>The test configuration points at the contract and the running order service. Specmatic uses the contract to exercise the declared requests and responses.</p></div>
+</div>
+<p class="take">A valid API response tells us what one interaction guarantees. The checkout still needs an example spanning confirmation, a catalog update and delivery.</p>
+<p class="refs"><a href="https://github.com/specmatic/specmatic-order-contracts/blob/8db628c0addcada787a47f9c728530431e4faed7/io/specmatic/examples/store/openapi/api_order_v5.yaml">Order API contract</a> · <a href="https://github.com/specmatic/specmatic-order-api-java/blob/70bea1a2807eaaffa430a2dd0d1664c0af1a4f11/specmatic.yaml">Service test configuration</a></p>

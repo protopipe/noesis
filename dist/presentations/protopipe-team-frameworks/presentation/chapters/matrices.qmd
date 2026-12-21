@@ -1,0 +1,50 @@
+## The wider framework landscape {.divider}
+
+<p class="act-label">Appendix</p>
+<p class="lead">The original qualitative comparison covers seven tools. Use it to find candidates to investigate.</p>
+
+## How the discussion assessed the seven frameworks {.compact}
+
+<p class="lead">The source discussion rated each documented core. It looked at small changes, concurrent work, how complexity is divided, and collaboration across roles.</p>
+<table>
+<thead><tr><th>Framework</th><th>Agility</th><th>Parallelism</th><th>Complexity</th><th>Across roles</th><th>Similarity to Protopipe</th></tr></thead>
+<tbody>
+<tr><td>AIUP</td><td>Partial</td><td>Partial</td><td>Partial</td><td>Partial</td><td>Low</td></tr>
+<tr><td>OpenSpec</td><td>Strong</td><td>Strong</td><td>Partial</td><td>Weak</td><td>High</td></tr>
+<tr><td>GitHub Spec Kit</td><td>Partial</td><td>Strong</td><td>Partial</td><td>Weak</td><td>Medium</td></tr>
+<tr><td>BMad Method</td><td>Strong</td><td>Strong</td><td>Strong</td><td>Partial</td><td>High</td></tr>
+<tr><td>Spec Kitty</td><td>Strong</td><td>Strong</td><td>Strong</td><td>Partial</td><td>Very high</td></tr>
+<tr><td>Superpowers</td><td>Strong</td><td>Strong</td><td>Partial</td><td>Weak</td><td>Medium</td></tr>
+<tr><td>Specmatic</td><td>Strong</td><td>Strong</td><td>Strong</td><td>Strong</td><td>Very high</td></tr>
+</tbody>
+</table>
+<p class="take">The similarity column reflects shared objectives such as scoped work, team autonomy and executable artifacts. Specmatic’s ratings apply within its API contract scope.</p>
+<p class="refs"><a href="https://chatgpt.com/share/6b2822de-b450-83ed-bf38-69c234db3689">Source discussion · Market overview</a> · Ratings reflect qualitative judgment. The sources report no comparative workflow trials.</p>
+
+## Which coordination capabilities did the discussion see? {.compact}
+
+<p class="lead">The source matrix compares how six tools support focused work and coordination.</p>
+<table>
+<thead><tr><th>Framework</th><th>Task dependencies</th><th>Focused context</th><th>Domain boundaries</th><th>Cross-role contracts</th><th>Agent governance</th></tr></thead>
+<tbody>
+<tr><td>AIUP</td><td>Partial</td><td>Partial</td><td>Partial</td><td>Partial</td><td>Partial</td></tr>
+<tr><td>OpenSpec</td><td>Partial</td><td>Strong</td><td>Partial</td><td>Weak</td><td>Weak</td></tr>
+<tr><td>GitHub Spec Kit</td><td>Strong</td><td>Partial</td><td>Partial</td><td>Weak</td><td>Partial</td></tr>
+<tr><td>BMad Method</td><td>Partial</td><td>Strong</td><td>Partial</td><td>Partial</td><td>Partial</td></tr>
+<tr><td>Spec Kitty</td><td>Strong</td><td>Strong</td><td>Partial</td><td>Partial</td><td>Partial</td></tr>
+<tr><td>Superpowers</td><td>Partial</td><td>Strong</td><td>Weak</td><td>Weak</td><td>Weak</td></tr>
+</tbody>
+</table>
+<p class="take">The discussion rated agent replacement strong across all six. Economic feedback and strategic adjustment were weak across all six.</p>
+<p class="refs"><a href="https://chatgpt.com/share/6b2822de-b450-83ed-bf38-69c234db3689">Source discussion · Capability assessment</a> · Weak means limited support identified in the documented core. Extensions can add capabilities.</p>
+
+
+## Where can teams work independently?
+
+<p class="lead">The source discussion distinguished three ways to work in parallel.</p>
+<div class="cols three">
+<div class="panel"><span class="label">Technical</span><h3>Can agents edit at once?</h3><p>Spec Kitty isolates concurrent edits. Package dependencies determine which changes merge first.</p></div>
+<div class="panel"><span class="label">Domain</span><h3>Can teams build apart?</h3><p>A team owns its decisions within a domain. A consumer can run against a Specmatic mock while the provider checks the same API contract.</p></div>
+<div class="panel"><span class="label">Organizational</span><h3>Can teams decide independently?</h3><p>Teams need authority to release within agreed limits. A named owner resolves exceptions and acts on feedback from production.</p></div>
+</div>
+<p class="refs"><a href="https://chatgpt.com/share/6b2822de-b450-83ed-bf38-69c234db3689">Source discussion · Three kinds of parallelism</a></p>

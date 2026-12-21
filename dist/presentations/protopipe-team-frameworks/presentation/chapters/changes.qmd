@@ -1,0 +1,186 @@
+## When software starts to change {.divider}
+
+<p class="act-label">Act III</p>
+<p class="lead">Hypothetical Example · The shop adds payment by invoice. The new credit rule for orders above €90 has to coexist with the original 3 s confirmation limit.</p>
+<p class="take">The first checkout had one timing check. The new payment option brings a second business rule and an external service into that same check.</p>
+
+## Hypothetical Example · The three-second limit fails {.change-map}
+
+```{=html}
+<p class="lead">The €100 invoice order takes 3 s for the credit decision and another 0.5 s for checkout.</p>
+<div class="connections">
+<div class="verified"><b>Requirement · unchanged</b><strong>Confirm within 3 s</strong>From submit to visible confirmation.</div>
+<div class="broken"><b>Design · over budget</b><strong>Wait for the result</strong>3 s for credit + 0.5 s locally.<span class="up"></span></div>
+<div class="broken"><b>Timing test · fail</b><strong>3.5 s &gt; 3 s</strong>Confirmation arrives 0.5 s late.</div>
+<div class="edited"><b>Business rule · new</b><strong>Check above €90</strong>€100 triggers a credit check.</div>
+<div class="edited"><b>Service · new</b><strong>Approved after 3 s</strong>The provider returns a decision.</div>
+<div class="verified"><b>Order rule · met</b><strong>Dispatch allowed</strong>Approval precedes fulfillment.</div>
+</div>
+<p class="refs">Dashed arrows run from an input to the decision or check that depends on it. Times describe one illustrative request.</p>
+<p class="take">The credit and dispatch checks pass. The existing confirmation check now fails because it depends on the new service.</p>
+```
+
+## Hypothetical Example · Raise the limit to five seconds {.change-map}
+
+```{=html}
+<p class="lead">The €100 invoice order takes 3 s for the credit decision and another 0.5 s for checkout.</p>
+<div class="connections">
+<div class="edited"><b>Requirement · changed</b><strong>Confirm within 5 s</strong>From submit to visible confirmation.</div>
+<div class="verified"><b>Design · within budget</b><strong>Wait for the result</strong>3 s for credit + 0.5 s locally.<span class="up"></span></div>
+<div class="verified"><b>Timing test · pass</b><strong>3.5 s ≤ 5 s</strong>The customer sees confirmation.</div>
+<div class="verified"><b>Business rule · unchanged</b><strong>Check above €90</strong>€100 triggers a credit check.</div>
+<div class="verified"><b>Service · unchanged</b><strong>Approved after 3 s</strong>The provider returns a decision.</div>
+<div class="verified"><b>Order rule · unchanged</b><strong>Dispatch allowed</strong>Approval precedes fulfillment.</div>
+</div>
+<p class="refs">The new limit changes the customer promise and the expected result of the timing check.</p>
+<p class="take">The design still waits for approval. The same 3.5 s checkout now meets the revised promise.</p>
+```
+
+## Hypothetical Example · An alternative with pending credit {.change-map}
+
+```{=html}
+<p class="lead">The team also considers acknowledging the order within 3 s and showing the credit decision later. The business chooses the 5 s final confirmation instead.</p>
+<div class="connections">
+<div class="choice"><b>Business · option</b><strong>Acknowledge in 3 s</strong>Show pending until resolved.<span class="down"></span></div>
+<div class="edited"><b>Design · would change</b><strong>Record, then reply</strong>Store the request for processing.</div>
+<div class="review"><b>Timing test · proposed</b><strong>Pending in ≤ 3 s?</strong>Delay the credit response by 3 s.</div>
+<div class="edited"><b>Order model · would change</b><strong>Pending credit</strong>Expose the status in the API.</div>
+<div class="edited"><b>Worker · would be new</b><strong>Apply the decision</strong>Approve or decline the order.</div>
+<div class="review"><b>Dispatch test · proposed</b><strong>Block until approved</strong>Hold pending and declined orders.</div>
+</div>
+<p class="refs">An acknowledgment and a final confirmation make different promises to the customer.</p>
+<p class="take">The pending path would affect the order model, notification and dispatch checks. The remaining examples use final confirmation within 5 s.</p>
+```
+
+## Hypothetical Example · Does €80 need credit? {.change-map}
+
+```{=html}
+<p class="lead">A 20% voucher changes what the customer owes. The credit rule still refers to “orders above €90.” Two reasonable readings now produce opposite outcomes.</p>
+<div class="connections">
+<div><b>Cart · unchanged</b><strong>Original price €100</strong>One item before discounts.<span class="down"></span></div>
+<div class="edited"><b>Voucher · new</b><strong>Subtract €20</strong>20% of €100.</div>
+<div class="review"><b>Invoice · review</b><strong>Payable amount €80</strong>Revisit the refund basis too.<span class="down"></span></div>
+<div class="review"><b>Policy A · original</b><strong>€100 &gt; €90</strong>Request a credit check.</div>
+<div class="choice reverse"><b>Business · decide</b><strong>Which amount counts?</strong>Choose one basis for assessment.</div>
+<div class="review"><b>Policy B · payable</b><strong>€80 ≤ €90</strong>Skip the credit check.</div>
+</div>
+<p class="refs">The example excludes tax and shipping. Check the boundary at €80, exactly €90 and €90.01.</p>
+<p class="take">Business chooses the payable amount. Check the €80 order without credit and an order above €90 with credit. Both paths must meet the revised 5 s limit.</p>
+```
+
+## Hypothetical Example · Which rule travels with the change? {.change-map}
+
+```{=html}
+<p class="lead">Using AIUP, a developer traces <code>totalPrice</code> to €100 in the credit check and €80 on the invoice. The discovery goes back to Business.</p>
+<div class="connections">
+<div class="broken"><b>Developer · discovery</b><strong>One ambiguous field</strong>Trace each caller of totalPrice.</div>
+<div class="choice"><b>Business · own the rule</b><strong>Glossary + requirement</strong>Define original and payable prices.<span class="down"></span></div>
+<div class="edited"><b>AI agent · propose</b><strong>Use case + rule</strong>Check only when payable &gt; €90.<span class="down"></span></div>
+<div class="review"><b>Architecture · review</b><strong>Who owns the value?</strong>Checkout calculates the amount.</div>
+<div class="edited"><b>Architecture · revise</b><strong>Entity model</strong>Separate original and payable.</div>
+<div class="review"><b>Developer · verify</b><strong>Code + assertions</strong>Exercise both sides of €90.</div>
+</div>
+<p class="take">The rule ID helps the agent find related text. Business owns the meaning. The developer checks that the updated assertion still tests it.</p>
+<p class="refs">Illustrative review path · <a href="https://github.com/AI-Unified-Process/marketplace/blob/e083cf5462ab07483c6775971fc39fa31a13697f/aiup-core/skills/use-case-implement/SKILL.md#L296-L311">AIUP implementation inputs and scoping</a> · A dependency can trigger review even if its text stays valid.</p>
+```
+
+## Hypothetical Example · Where to record the change {.change-map}
+
+```{=html}
+<p class="lead">Compare the same change under all three approaches. Check credit above €90 after the discount, and confirm within 5 s. Where do they record it and how do they verify it?</p>
+<table>
+<thead><tr><th>Workflow</th><th>Artifact to update</th><th>What the team must still check</th></tr></thead>
+<tbody>
+<tr><td>AIUP</td><td>Business rule, use case and linked assertions</td><td>The €90 threshold applies to the payable amount in both code and assertions.</td></tr>
+<tr><td>OpenSpec</td><td>Checkout and credit deltas</td><td>Review the delta against both paths. Run them to verify the threshold and response time.</td></tr>
+<tr><td>Specmatic</td><td>Checkout and credit API contracts and examples</td><td>Check conformance at each interface. Measure the full journey separately.</td></tr>
+</tbody></table>
+<p class="take">Use the same expected results with every workflow. Check a discounted order at €80 and one at €90.01, with a 3 s provider delay on the credit path.</p>
+```
+
+## When teams become dependencies {.divider}
+
+<p class="act-label">Act IV</p>
+<p class="lead">Hypothetical Example · Product Catalog can now change prices during the day. Checkout and Logistics still read the current price whenever they need it.</p>
+<p class="take">Can the catalog team release its feature safely when every local test passes?</p>
+
+## Hypothetical Example · All local checks pass {.change-map}
+
+```{=html}
+<p class="lead">Return to the original payment method and skip the voucher and credit check. The customer accepts €100. At 10:10 the catalog team updates the price to €120.</p>
+<div class="connections">
+<div class="verified"><b>Catalog · 10:10</b><strong>Current price €120</strong>The update works as requested.<span class="down"></span></div>
+<div class="verified"><b>Checkout · 10:15</b><strong>Read current price</strong>API returns a valid EUR amount.</div>
+<div class="broken"><b>Order history · wrong</b><strong>Customer sees €120</strong>Agreed price was €100.</div>
+<div class="verified"><b>Catalog · 14:00</b><strong>Current price €120</strong>Stable since the update.</div>
+<div class="verified"><b>Logistics · 14:00</b><strong>Read current price</strong>API returns a valid EUR amount.</div>
+<div class="broken"><b>Delivery note · wrong</b><strong>Printed price €120</strong>Agreed price was €100.</div>
+</div>
+<p class="refs">Local checks verify amount and currency. A formatter test can pass with €100 supplied even if Logistics fetches €120 in production.</p>
+<p class="take">The motivation is the customer’s ability to rely on the price they accepted. Check the order and delivery note after the catalog changes.</p>
+```
+
+## Hypothetical Example · Who owns the price? {.change-map}
+
+```{=html}
+<p class="lead">Business sets two rules. An open cart can show a new price if the shopper confirms it before purchase. Confirmation fixes the price for the life of that order.</p>
+<div class="connections">
+<div class="verified"><b>Catalog · 10:05</b><strong>Offer at €100</strong>The shopper accepts this price.</div>
+<div class="edited"><b>Checkout · 10:05</b><strong>Store accepted price</strong>Save €100 on the order line.<span class="down"></span></div>
+<div class="verified"><b>History · expected</b><strong>Customer sees €100</strong>Read the confirmed order.</div>
+<div class="edited"><b>Order contract</b><strong>Agreed price in EUR</strong>Carry amount and currency.</div>
+<div class="edited"><b>Logistics · 14:00</b><strong>Read the order line</strong>Use its agreed price.</div>
+<div class="verified"><b>Delivery · expected</b><strong>Printed price €100</strong>The catalog now lists €120.</div>
+</div>
+<p class="take">This refactoring removes a live dependency from Logistics. An architecture check can forbid catalog pricing calls from the delivery-note component.</p>
+<p class="refs">The shared scenario must still change the catalog price and verify both outputs. A dependency rule alone cannot prove the amount.</p>
+```
+
+## Hypothetical Example · One release, three teams {.change-map}
+
+```{=html}
+<p class="lead">Product Catalog, Checkout and Logistics can deploy independently when each team knows which guarantees its consumers rely on.</p>
+<div class="flow">
+<div><span class="label">Product Catalog</span><h3>Change the offer</h3><p>Prove that new shoppers see €120. Keep the price API compatible with the existing checkout.</p></div>
+<div><span class="label">Checkout</span><h3>Honor the order</h3><p>Publish the accepted amount. Replay an old order after a price update and assert €100 in order history.</p></div>
+<div><span class="label">Logistics</span><h3>Keep the promise</h3><p>Verify the order contract. Print the €100 price on the delivery note even if the catalog is offline.</p></div>
+</div>
+<p class="take">Run the shared example before removing the old dependency. Keep local checks fast and rerun the cross-team scenario when the price contract changes.</p>
+<p class="refs">Business owns the price promise, Checkout owns the accepted amount, and each team owns its deployment decision.</p>
+```
+
+## When technology changes {.divider}
+
+<p class="act-label">Act V</p>
+<p class="lead">Hypothetical Example · Checkout moves from Java to Rust. Product Catalog and Logistics keep their existing releases. One credit request is already in flight.</p>
+<p class="take">How much of the old evidence can the team still trust on day one?</p>
+
+## Hypothetical Example · Java to Rust {.change-map}
+
+```{=html}
+<p class="lead">Keep the rules and external contracts stable. Inventory each check before retiring the Java service.</p>
+<table>
+<thead><tr><th>Evidence</th><th>What survives</th><th>What Checkout must do</th></tr></thead>
+<tbody>
+<tr><td>Business examples</td><td>Discount boundary and agreed price</td><td>Point the scenario at Rust. Replace bindings that call Java directly.</td></tr>
+<tr><td>API contracts</td><td>Order status, agreed amount and currency</td><td>Run the same external checks against both services.</td></tr>
+<tr><td>Unit assertions</td><td>Expected outcomes and test inputs</td><td>Replace Java-specific tests for rounding and state changes.</td></tr>
+<tr><td>Architecture rules</td><td>Order history and the delivery note read the agreed price.</td><td>Adapt dependency checks and test with Catalog unavailable.</td></tr>
+<tr><td>Performance</td><td>Five-second confirmation requirement</td><td>Measure again with delayed credit replies under comparable load.</td></tr>
+</tbody></table>
+<p class="take">Before switching traffic, replay the price update and both credit paths. Rehearse rollback and verify that Logistics receives exactly one dispatch authorization.</p>
+```
+
+## Hypothetical Example · Can we retire Java? {.change-map}
+
+```{=html}
+<p class="lead">The same decision needs different evidence depending on the workflow. Ask teams to show what a reviewer could inspect before switching traffic.</p>
+<table>
+<thead><tr><th>Workflow</th><th>Carry forward</th><th>Verify before cutover</th></tr></thead>
+<tbody>
+<tr><td>AIUP</td><td>Use case, rule IDs and linked tests</td><td>Relink the rules to Rust assertions. Review that they still assert the same behavior.</td></tr>
+<tr><td>OpenSpec</td><td>Current behavior and migration delta</td><td>Review the migration delta. Run the same accepted-price scenario on both implementations.</td></tr>
+<tr><td>Specmatic</td><td>Shared API contract</td><td>Check conformance for both providers. Run the price-change scenario across services separately.</td></tr>
+</tbody></table>
+<p class="take">Name the owner of the switch. Require evidence from the replacement service and from its consumers before retiring Java.</p>
+```

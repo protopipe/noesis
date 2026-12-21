@@ -1,0 +1,32 @@
+## Choosing a framework {.divider}
+
+<p class="act-label">Act IX</p>
+<p class="lead">What does your team need to protect, and which work will it still own?</p>
+
+## What can each approach verify? {.compact}
+
+<p class="lead">Use the same checkout rule and ask the same questions of every approach.</p>
+<table>
+<thead><tr><th>Approach</th><th>What carries the rule?</th><th>What does a tool check?</th><th>What must the team supply?</th></tr></thead>
+<tbody>
+<tr><td>AIUP</td><td>Use case and rule ID</td><td>Linked tests run their coded assertions.</td><td>Write and maintain the assertion that represents the rule.</td></tr>
+<tr><td>OpenSpec</td><td>Capability spec and change delta</td><td>The validator checks the structure and consistency of the change.</td><td>Connect the agreed scenario to a test that exercises the checkout.</td></tr>
+<tr><td>Specmatic</td><td>Shared API contract</td><td>Generated tests check whether a service conforms to the contract.</td><td>Specify and test what must hold across calls and services.</td></tr>
+<tr><td>Protopipe pilot</td><td>Owned rule and executable scenario</td><td>The runner checks the accepted amount after a catalog change.</td><td>Maintain the bindings and decide which checks block release.</td></tr>
+</tbody>
+</table>
+<p class="take">Choose for the risk. These approaches can complement one another.</p>
+
+## What happens when we change the implementation? {.compact}
+
+<p class="lead">Ask what has to be read again, who owns that work, and what evidence can survive a redesign.</p>
+<table>
+<thead><tr><th>Approach</th><th>What does the agent read?</th><th>What survives?</th><th>What must be rechecked?</th></tr></thead>
+<tbody>
+<tr><td>AIUP</td><td>Affected use case, rules and model</td><td>Domain language and rule IDs</td><td>Links from each revised assertion to the intended behavior</td></tr>
+<tr><td>OpenSpec</td><td>Current spec and focused delta</td><td>Agreed behavior and cases</td><td>Consistency of the delta and coverage in external tests</td></tr>
+<tr><td>Specmatic</td><td>Contract and affected examples</td><td>Contract and generated checks</td><td>Conformance of the new service and the whole checkout journey</td></tr>
+<tr><td>Protopipe pilot</td><td>Owned rule, relevant interfaces and failed check</td><td>Executable specification and its business motivation</td><td>Bindings and dependency rules against the new implementation</td></tr>
+</tbody>
+</table>
+<p class="take">Run the same checks before and after the refactoring. Record any test or assertion that had to change.</p>

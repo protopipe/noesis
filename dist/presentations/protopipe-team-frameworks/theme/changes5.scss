@@ -1,0 +1,76 @@
+/*-- scss:rules --*/
+.reveal .slides section.change-map {
+  h2 { font-size: 52px; margin-bottom: 20px; }
+  .lead { font-size: 30px; margin-bottom: 24px; }
+  .take { margin-top: 24px; font-size: 29px; }
+  .refs { margin-top: 16px; }
+  .connections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 64px;
+    margin-top: 22px;
+    > div {
+      position: relative;
+      box-sizing: border-box;
+      min-height: 142px;
+      padding: 17px 20px;
+      color: var(--text);
+      font-size: 25px;
+      line-height: 1.22;
+      background: var(--pane);
+      border-left: 5px solid var(--state, var(--muted));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .verified { --state: var(--mint); }
+    .edited { --state: #85c2ff; }
+    .review { --state: var(--gold); }
+    .broken { --state: var(--rose); background: #321d24; }
+    .choice { --state: #d4afff; background: #24203a; }
+    b {
+      color: var(--state, var(--muted));
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    strong { font-size: 30px; margin-bottom: 5px; }
+    > div:not(:nth-child(3n))::before,
+    > div:not(:nth-child(3n))::after,
+    .down::before, .down::after,
+    .up::before, .up::after {
+      content: "";
+      position: absolute;
+      display: block;
+      pointer-events: none;
+    }
+    > div:not(:nth-child(3n))::before {
+      width: 54px; left: 100%; top: calc(50% - 1px);
+      border-top: 3px dashed var(--gold);
+    }
+    > div:not(:nth-child(3n))::after {
+      left: calc(100% + 51px); top: calc(50% - 7px);
+      border-block: 8px solid transparent;
+      border-left: 13px solid var(--gold);
+    }
+    > div.reverse:nth-child(5)::after {
+      left: 100%;
+      border-left: 0;
+      border-right: 13px solid var(--gold);
+    }
+    .down::before, .up::before {
+      top: 100%; left: 50%; height: 39px;
+      border-left: 3px dashed var(--gold);
+    }
+    .down::after, .up::after {
+      left: calc(50% - 6.5px);
+      border-inline: 8px solid transparent;
+    }
+    .down::after { top: calc(100% + 35px); border-top: 13px solid var(--gold); }
+    .up::after { top: 100%; border-bottom: 13px solid var(--gold); }
+    .up::before { top: calc(100% + 10px); }
+  }
+  table { font-size: 25px; }
+  table th, table td { padding: 12px 15px; }
+}

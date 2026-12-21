@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <title>Three paths converge on a single decision</title>
+  <defs>
+    <pattern id="grid" x="1040" y="450" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M0 80V0H80" fill="none" stroke="#345550" stroke-width="1"/>
+      <circle r="2" fill="#52736d"/>
+    </pattern>
+    <linearGradient id="field">
+      <stop stop-color="#081a17"/>
+      <stop offset="1" stop-color="#103630"/>
+    </linearGradient>
+  </defs>
+  <path fill="#081a17" d="M0 0H1600V900H0Z"/>
+  <path fill="url(#field)" d="M900 0H1600V900H900Z"/>
+  <path fill="url(#grid)" d="M940 76H1600V815H940Z"/>
+  <g fill="none" stroke-width="4">
+    <path stroke="#41d6c3" d="M960 210H1060C1220 210 1120 450 1280 450"/>
+    <path stroke="#f6c56f" d="M960 690H1060C1220 690 1120 450 1280 450"/>
+    <path stroke="#ff4773" d="M960 450H1600"/>
+    <circle cx="1280" cy="450" r="156" stroke="#41d6c3" stroke-opacity=".24" stroke-width="1"/>
+    <circle cx="1280" cy="450" r="80" stroke="#41d6c3" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M1478 427l24 23-24 23" stroke="#ff4773"/>
+  </g>
+  <circle cx="960" cy="210" r="11" fill="#41d6c3"/>
+  <circle cx="960" cy="450" r="11" fill="#ff4773"/>
+  <circle cx="960" cy="690" r="11" fill="#f6c56f"/>
+  <circle cx="1280" cy="450" r="31" fill="#081a17" stroke="#ff4773" stroke-width="4"/>
+  <circle cx="1280" cy="450" r="12" fill="#ff4773"/>
+</svg>

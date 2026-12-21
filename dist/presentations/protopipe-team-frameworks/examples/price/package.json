@@ -1,0 +1,18 @@
+{
+  "name": "protopipe-price-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Executable example of a confirmed order's agreed price",
+  "engines": {
+    "node": "22 || 24 || >=26"
+  },
+  "scripts": {
+    "test": "cucumber-js",
+    "test:live": "cucumber-js --profile live",
+    "count": "node count.cjs"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "js-tiktoken": "1.0.21"
+  }
+}
