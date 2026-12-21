@@ -1,0 +1,227 @@
+<!-- Vector facsimiles and text transcribed from the Enterprise Pitch PDF. The page attributes map back to its searchable original pages. -->
+
+## 13. Process Transition Artifacts {#process-transition-artifacts .business-original12 data-business-original-page="16" data-background-image="../assets/business-originals/process-transition-artifacts.svg" data-background-size="contain" data-background-position="center"}
+
+```{=html}
+<div class="business-original-transcript" role="group" aria-label="Slide text">
+<p>Every handover becomes visible as a shared artifact that the next lane can understand and act on.</p>
+<p>PURPOSE</p>
+<p>Golden Circle</p>
+<p>Why, how, and what become a</p>
+<p>stable reference for strategic and</p>
+<p>product conversations.</p>
+<p>Visible as shared orientation.</p>
+<p>STRATEGY</p>
+<p>Strategy Topic + KPI Tree</p>
+<p>The KPI Tree relates operational</p>
+<p>and technical metrics to the</p>
+<p>business outcomes that matter to</p>
+<p>leadership.</p>
+<p>Visible as causal business</p>
+<p>context.</p>
+<p>HYPOTHESIS</p>
+<p>Strategy-linked Claim</p>
+<p>A hypothesis belongs to a</p>
+<p>strategy topic and states what</p>
+<p>should become measurably true.</p>
+<p>Visible as strategic</p>
+<p>assumption.</p>
+<p>EXPERIMENT</p>
+<p>Measured System Change</p>
+<p>An experiment tests a hypothesis</p>
+<p>by changing part of the system</p>
+<p>and measuring the effect.</p>
+<p>Visible as portfolio experiment.</p>
+<p>DEVELOPMENT</p>
+<p>Feature Files / Scenarios</p>
+<p>Instead of story points, progress</p>
+<p>is visible as missing scenario</p>
+<p>steps on the experiment branch.</p>
+<p>Visible on the experiment.</p>
+<p>Artifacts are not write-only documentation. They are the shared objects that carry responsibility across the process.</p>
+</div>
+```
+
+## 25. How Shared Artifacts Stay Alive {#how-shared-artifacts-stay-alive .business-original12 data-business-original-page="29" data-background-image="../assets/business-originals/how-shared-artifacts-stay-alive.svg" data-background-size="contain" data-background-position="center"}
+
+```{=html}
+<div class="business-original-transcript" role="group" aria-label="Slide text">
+<p>The artifact defines shared meaning. The tooling keeps it connected, executable, and open to validation.</p>
+<p>PURPOSE</p>
+<p>Golden Circle</p>
+<p>The canonical why, how, and</p>
+<p>what remain available as</p>
+<p>organizational context.</p>
+<p>ENFORCED BY</p>
+<p>Noesis</p>
+<p>STRATEGY</p>
+<p>Strategy Topic + KPI Tree</p>
+<p>Strategic intent remains</p>
+<p>connected to financial outcomes,</p>
+<p>operational drivers, and technical</p>
+<p>signals.</p>
+<p>ENFORCED BY</p>
+<p>KPI Tree + Protopipe Cockpit</p>
+<p>HYPOTHESIS -&gt; EXPERIMENT</p>
+<p>Strategy-linked Experiment</p>
+<p>Every experiment names the</p>
+<p>hypothesis, expected metric</p>
+<p>movement, and accountable</p>
+<p>owner.</p>
+<p>ENFORCED BY</p>
+<p>ProtoPortfolio</p>
+<p>EXPERIMENT -&gt; DEVELOPMENT</p>
+<p>Feature Files + Scenarios</p>
+<p>Expected behavior becomes an</p>
+<p>executable contract and progress</p>
+<p>becomes visible as remaining</p>
+<p>steps.</p>
+<p>ENFORCED BY</p>
+<p>ProtoCatalog</p>
+<p>OBSERVATION -&gt; LEARNING</p>
+<p>Evidence + Decision</p>
+<p>Record</p>
+<p>Runtime signals validate the</p>
+<p>expected effect and update</p>
+<p>canonical organizational</p>
+<p>knowledge.</p>
+<p>ENFORCED BY</p>
+<p>Composer</p>
+<p>Shared reality survives daily operations because</p>
+<p>every artifact has a system that keeps it current</p>
+<p>and testable.</p>
+</div>
+```
+
+## 16. Noesis: Start Small, Scale the Governance {#noesis-start-small-scale-the-governance .business-original12 data-business-original-page="20" data-background-image="../assets/business-originals/noesis-start-small-scale-the-governance.svg" data-background-size="contain" data-background-position="center"}
+
+```{=html}
+<div class="business-original-transcript" role="group" aria-label="Slide text">
+<p>Noesis is a canonical reasoning space, not a platform commitment. Start with files; add automation when coordination demands</p>
+<p>it.</p>
+<p>LOW TECH / LOW COMMITMENT</p>
+<p>Structured Markdown in Git</p>
+<p>Purpose, language, culture, principles, and constraints</p>
+<p>as readable files</p>
+<p>Folders, templates, front matter, and links provide</p>
+<p>structure</p>
+<p>Pull requests make canonical changes explicit and</p>
+<p>reviewable</p>
+<p>Humans and local AI use the same repository as</p>
+<p>context</p>
+<p>Markdown + Git + search + optional local LLM</p>
+<p>ENTERPRISE RUNTIME</p>
+<p>MCP + Continuous Knowledge Curation</p>
+<p>MCP exposes approved context to agents and</p>
+<p>enterprise tools</p>
+<p>Policies control scope, access, provenance, and</p>
+<p>versioning</p>
+<p>AutoAudit detects stale, duplicate, orphaned, or</p>
+<p>contradictory content</p>
+<p>Curation proposes merges, links, taxonomy changes,</p>
+<p>and structural cleanup</p>
+<p>Planned as part of the OSS Protopipe package.</p>
+<p>Knowledge graph + MCP + policy + AutoAudit</p>
+<p>Automation proposes. Accountable humans</p>
+<p>approve changes to canonical knowledge.</p>
+</div>
+```
+
+## 21. ProtoCatalog: One Behavior Model {#protocatalog-one-behavior-model .business-original12 data-business-original-page="25" data-background-image="../assets/business-originals/protocatalog-one-behavior-model.svg" data-background-size="contain" data-background-position="center"}
+
+```{=html}
+<div class="business-original-transcript" role="group" aria-label="Slide text">
+<p>Requirements, specifications, implementation, and tests drift when each role maintains a different model of the product.</p>
+<p>PRODUCT</p>
+<p>Acceptance Criteria</p>
+<p>What we expect</p>
+<p>ANALYSIS</p>
+<p>Specification</p>
+<p>What we mean</p>
+<p>DEVELOPMENT</p>
+<p>Implementation</p>
+<p>What the system does</p>
+<p>QUALITY</p>
+<p>Test Suite</p>
+<p>What is verified</p>
+<p>→</p>
+<p>PROTOCATALOG</p>
+<p>Feature Files + Scenarios</p>
+<p>One versioned behavior model, written in domain</p>
+<p>language and executable through Cucumber.</p>
+<p>Readable by business Executable by development</p>
+<p>Verified by evidence Traceable to the experiment</p>
+<p>BDD is the communication protocol. The catalog is the living product knowledge it creates.</p>
+<p>Based on the Noesis feature model and From spec to BDD, Michael Küsters and Finies Fenske, 2018.</p>
+</div>
+```
+
+## 23. Composer: Architecture as an Experiment System {#composer-architecture-as-an-experiment-system .business-original12 data-business-original-page="27" data-background-image="../assets/business-originals/composer-architecture-as-an-experiment-system.svg" data-background-size="contain" data-background-position="center"}
+
+```{=html}
+<div class="business-original-transcript" role="group" aria-label="Slide text">
+<p>Composer creates an experimental boundary inside the existing system before a migration program exists.</p>
+<p>01 · INSTALL AND MARK</p>
+<p>Composer becomes the legacy proxy</p>
+<p>&lt;!-- protopipe:slot checkout-cta --&gt;</p>
+<p>&lt;button&gt;Buy now&lt;/button&gt;</p>
+<p>&lt;!-- /protopipe:slot --&gt;</p>
+<p>Composer proxies the unchanged monolith response.</p>
+<p>HTML markers identify the first replaceable surface</p>
+<p>without a page rewrite.</p>
+<p>Planned bootstrap adapter</p>
+<p>→</p>
+<p>02 · REPLACE WITH ARTIFACTS</p>
+<p>Route variants, not conditions</p>
+<p>CONTROL</p>
+<p>Legacy fragment</p>
+<p>VARIANT</p>
+<p>RFA from feature branch</p>
+<p>Composer assigns consenting users and replaces only</p>
+<p>the expected RFA within the experiment scope.</p>
+<p>Artifact-based experiment</p>
+<p>→</p>
+<p>03 · OBSERVE AND DECIDE</p>
+<p>Make impact and safety visible</p>
+<p>Experiment analytics Operational telemetry</p>
+<p>Runtime context Deterministic rendering</p>
+<p>Business effects and technical reliability remain</p>
+<p>separate, observable, and attributable to the variant.</p>
+<p>Evidence returns to the experiment</p>
+<p>Install Composer as legacy proxy → Mark one legacy surface → Deploy one RFA → 0 → 1 experiment in &lt; 1 week — potentially one day</p>
+<p>Derived from the Composer BDD feature suite: routing, partial rendering, scoped RFA overrides, assignment, consent, runtime context, analytics separation, and operational telemetry.</p>
+</div>
+```
+
+## 20. Reality Must Flow Back {#reality-must-flow-back .business-original12 data-business-original-page="24" data-background-image="../assets/business-originals/reality-must-flow-back.svg" data-background-size="contain" data-background-position="center"}
+
+```{=html}
+<div class="business-original-transcript" role="group" aria-label="Slide text">
+<p>Protopipe closes the loop by accepting only attributable signals and returning their financial meaning to strategy.</p>
+<p>FINANCIAL REALITY</p>
+<p>Revenue · cost · liquidity · risk</p>
+<p>PRODUCT REALITY</p>
+<p>Behavior · adoption · conversion</p>
+<p>SYSTEM REALITY</p>
+<p>Reliability · latency · incidents</p>
+<p>→</p>
+<p>ATTRIBUTION GATE</p>
+<p>Experiment + process + user context</p>
+<p>Signals without causal context are</p>
+<p>invalid.</p>
+<p>→</p>
+<p>CORE OPERATING MODEL</p>
+<p>KPI Tree</p>
+<p>Connects technical and</p>
+<p>operational movement to</p>
+<p>strategic and financial</p>
+<p>outcomes.</p>
+<p>→</p>
+<p>DECISION SURFACE</p>
+<p>Protopipe Cockpit</p>
+<p>CFO, Controlling, and C-level see</p>
+<p>impact, uncertainty, and opportunity cost.</p>
+<p>Observed effect → Investment decision → Strategy update → Next hypothesis</p>
+<p>A strategy without feedback is opinion. Anything that does not connect back through feedback is not Protopipe.</p>
+</div>
+```

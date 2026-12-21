@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 218" role="img">
-  <title>Requirements handoff with executable evidence returned to the rule owner</title>
+  <title>Experiment evidence returned to the hypothesis owner</title>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M0 0L10 5L0 10Z" fill="#50e0cc"/>
@@ -15,22 +15,22 @@
     <path d="M422 28H430V82H438"/>
 <path d="M646 82H654V136H662"/>
 <path d="M870 136H878V190H886"/>
-<path d="M1094 190H1477V28H1232"/>
+<path d="M1094 190H1477V28H1264"/>
   </g>
   <g font-family="Arial, Liberation Sans, sans-serif" fill="#f5fbf9" font-size="21" font-weight="700">
     <text x="23" y="35" fill="#c6ded7">Product Owner</text>
 <rect x="214" y="7" width="208" height="42" rx="7" fill="#173831" stroke="#679d90"/>
-<text x="318" y="35" text-anchor="middle">Own agreed rule</text>
+<text x="318" y="35" text-anchor="middle">Frame hypothesis</text>
 <text x="23" y="89" fill="#c6ded7">Architecture</text>
 <rect x="438" y="61" width="208" height="42" rx="7" fill="#173831" stroke="#679d90"/>
-<text x="542" y="89" text-anchor="middle">Set service boundary</text>
+<text x="542" y="89" text-anchor="middle">Set boundaries</text>
 <text x="23" y="143" fill="#c6ded7">Developer</text>
 <rect x="662" y="115" width="208" height="42" rx="7" fill="#173831" stroke="#679d90"/>
-<text x="766" y="143" text-anchor="middle">Bind scenario</text>
+<text x="766" y="143" text-anchor="middle">Build and verify</text>
 <text x="23" y="197" fill="#c6ded7">AI agent</text>
 <rect x="886" y="169" width="208" height="42" rx="7" fill="#173831" stroke="#679d90"/>
-<text x="990" y="197" text-anchor="middle">Rerun after a change</text>
-<rect x="950" y="7" width="282" height="42" rx="7" fill="#173831" stroke="#50e0cc"/>
-<text x="1091" y="35" text-anchor="middle">Review result by rule + version</text>
+<text x="990" y="197" text-anchor="middle">Support checks</text>
+<rect x="918" y="7" width="346" height="42" rx="7" fill="#173831" stroke="#50e0cc"/>
+<text x="1091" y="35" text-anchor="middle">Review experiment evidence</text>
   </g>
 </svg>

@@ -27,52 +27,37 @@ from compare_images import compare_image
 
 
 def check_diagrams(page, *, printing=False):
-    """Verify the two process maps and keep both timing diagrams stable."""
-    if not printing:
-        page.wait_for_function("window.Reveal && Reveal.isReady()")
-        page.evaluate("Reveal.configure({transition:'none', backgroundTransition:'none'})")
-    page.evaluate("document.fonts.ready")
-    issues = page.evaluate("""printing => {
+    """Verify the captions, accessibility and label bounds of the two BPM maps."""
+    issues = page.evaluate("""async () => {
         const issues = [];
-        const maps = [];
-        const slides = Reveal.getSlides();
-        const processMaps = document.querySelectorAll('.bpm-stack11 figure');
-        if (processMaps.length !== 2 || [...processMaps].some(figure => {
+        const figures = [...document.querySelectorAll('.bpm-stack11 figure')];
+        if (figures.length !== 2) return ['Expected a write-only map and a feedback map'];
+        for (const figure of figures) {
             const image = figure.querySelector('img');
-            return !image?.alt || !image.complete || !image.naturalWidth ||
-                !figure.querySelector('figcaption')?.textContent.trim();
-        })) issues.push('Expected two loaded process maps with captions and text alternatives');
-        for (const slide of slides) {
-            const diagram = slide.querySelector('.connections');
-            if (!diagram) continue;
-            if (!printing) Reveal.slide(slides.indexOf(slide));
-            const origin = slide.getBoundingClientRect();
-            for (const node of diagram.querySelectorAll(':scope > div')) {
-                // Measure text only. The arrows intentionally extend beyond each node.
-                const box = node.getBoundingClientRect();
-                const range = document.createRange();
-                const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-                for (let text = walker.nextNode(); text; text = walker.nextNode()) {
-                    if (!text.textContent.trim()) continue;
-                    range.selectNodeContents(text);
-                    for (const r of range.getClientRects()) {
-                        if (r.left < box.left - 1 || r.right > box.right + 1 ||
-                            r.top < box.top - 1 || r.bottom > box.bottom + 1)
-                            issues.push(slide.id + ' overflowing label ' + text.textContent);
-                    }
-                }
+            if (!image?.alt || !image.complete || !image.naturalWidth ||
+                !figure.querySelector('figcaption')?.textContent.trim()) {
+                issues.push('Missing process map, caption or text alternative');
+                continue;
             }
-            if (['case-timing-before', 'case-timing-after'].includes(slide.id)) {
-                maps.push(Array.from(diagram.children, node => {
-                    const r = node.getBoundingClientRect();
-                    return [r.left - origin.left, r.top - origin.top, r.width, r.height].map(Math.round);
-                }));
+            const source = await fetch(image.src).then(response => response.text());
+            const parsed = new DOMParser().parseFromString(source, 'image/svg+xml');
+            const svg = document.importNode(parsed.documentElement, true);
+            svg.style.cssText = 'position:fixed;left:-10000px;top:0;width:1520px;visibility:hidden';
+            document.body.append(svg);
+            const view = svg.viewBox.baseVal;
+            for (const label of svg.querySelectorAll('text')) {
+                const box = label.getBBox();
+                const rect = label.previousElementSibling;
+                const frame = rect?.localName === 'rect' ? rect.getBBox() : view;
+                if (box.x < frame.x || box.y < frame.y ||
+                    box.x + box.width > frame.x + frame.width ||
+                    box.y + box.height > frame.y + frame.height)
+                    issues.push('Overflowing BPM label ' + label.textContent);
             }
+            svg.remove();
         }
-        if (maps.length !== 2 || maps[0].length !== 6 || JSON.stringify(maps[0]) !== JSON.stringify(maps[1]))
-            issues.push('The three- and five-second constraints must use the same six node positions');
         return issues;
-    }""", printing)
+    }""")
     if issues:
         raise AssertionError("\n".join(issues))
     print(f"Diagram checks passed for {'print' if printing else page.viewport_size}")

@@ -1,164 +1,43 @@
-## What must survive a larger change? {.divider}
+## Strategy needs a path back from delivery {.divider}
 
 <p class="act-label">Act I</p>
-<p class="lead">A team asks an AI agent to add a payment option. The change also refactors part of checkout. A buyer agreed to €100. After a catalog update, their delivery note shows €120. Which review would catch it?</p>
+<p class="lead">AI can help teams implement changes faster. Teams still need to know which Strategy and Hypothesis each Experiment serves, and how the results will reach the people who decide what to do next.</p>
+<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/">Interactive Business Presentation</a></p>
 
-## A customer promise can become write-only
+## A strategy becomes write-only when evidence cannot reach it
 
-<p class="lead">The payment change reaches the code. The rule it affects may travel separately through a meeting, a document and a test report.</p>
+<p class="lead">A decision can be documented, implemented and reviewed without its results ever reaching the original decision.</p>
 <div class="cols three">
-<div class="panel gold"><span class="label">Agreed</span><h3>The price is binding</h3><p>A buyer who accepted €100 should still see €100 after a catalog price change.</p></div>
-<div class="panel mint"><span class="label">Communicated</span><h3>The decision is written</h3><p>The Product Owner records the promise. The team later reorganizes the price lookup while changing checkout.</p></div>
-<div class="panel red"><span class="label">Observed</span><h3>Local tests pass</h3><p>The confirmation and delivery note can still show the wrong price. The green report never exercises a catalog change.</p></div>
+<div class="panel gold"><span class="label">Strategy</span><h3>Connect work to an outcome</h3><p>Record the outcome the organization wants to influence and why.</p></div>
+<div class="panel mint"><span class="label">Hypothesis</span><h3>State what should change</h3><p>Make an assumption measurable so the team can revise or discard it.</p></div>
+<div class="panel red"><span class="label">Experiment</span><h3>Make evidence actionable</h3><p>Specify the change, what to measure and who will act on the result.</p></div>
 </div>
-<p class="take">A rule becomes write-only when the team records it but later work and evidence do not connect back to it.</p>
-<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#the-strategy-is-defined.-it-just-does-not-arrive.">Business presentation · The Strategy Is Defined. It Just Does Not Arrive.</a></p>
+<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#/the-strategy-is-defined.-it-just-does-not-arrive.">Business presentation · The Strategy Is Defined. It Just Does Not Arrive.</a></p>
 
-## The review needs a return path {.bpm11}
+## Experiment evidence needs a return path {.bpm11}
 
-<p class="lead">The same roles can hand off a decision and trace the result back to that decision.</p>
+<p class="lead">These process sketches contrast a one-way handoff with a review that connects the result to the original Hypothesis.</p>
 <div class="bpm-stack11">
   <figure>
     <figcaption class="oneway11">Write-only handoff</figcaption>
-    <img src="../assets/diagrams/sdd-write-only-11.svg" alt="The Product Owner records the promise. Architecture passes on constraints. Development and the AI agent change and check the code locally. The report has no link back to the price rule.">
+    <img src="../assets/diagrams/sdd-write-only-11.svg" alt="The Product Owner records a Hypothesis. Architecture passes on constraints. Development and the AI agent change and check the code locally. The test report has no link back to the Hypothesis.">
   </figure>
   <figure>
-    <figcaption class="return11">Evidence returns to the rule</figcaption>
-    <img src="../assets/diagrams/sdd-return-path-11.svg" alt="The Product Owner owns the rule. Architecture sets the boundary. The developer binds the scenario. The agent proposes a change and reruns it. The execution result returns to the rule owner with a rule and version link.">
+    <figcaption class="return11">Evidence returns to the decision</figcaption>
+    <img src="../assets/diagrams/sdd-return-path-11.svg" alt="The Product Owner frames the Hypothesis. Architecture sets the Experiment boundaries. The developer builds and verifies the change with help from an AI agent. The Product Owner reviews separate check results and Experiment outcomes linked to the version.">
   </figure>
 </div>
-<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#purpose-and-culture-at-runtime">Business presentation · Purpose and Culture at Runtime</a></p>
+<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#/purpose-and-culture-at-runtime">Business presentation · Purpose and Culture at Runtime</a></p>
 
-## Three roles ask different review questions
+## Specifications and experiments answer different questions {.compact}
 
-<div class="cols three">
-<div class="panel"><span class="label">Product Owners</span><h3>Which promise must hold?</h3><p>Which outcome must this change preserve for the buyer? What evidence do we need before we can release?</p></div>
-<div class="panel mint"><span class="label">Scrum Masters</span><h3>Who can resolve a conflict?</h3><p>If two teams interpret a rule differently, who decides and how does the decision reach both teams?</p></div>
-<div class="panel gold"><span class="label">AI-agent architects</span><h3>What does the agent need?</h3><p>Which rules, affected boundaries and failed checks should the agent see first?</p></div>
-</div>
-
-## Specifications guide change and make it reviewable {.compact}
-
-<p class="lead">Specification-driven development (SDD) makes agreed, versioned behavior the starting point for implementation and review.</p>
+<p class="lead">Specification-driven development (SDD) uses an agreed specification to guide changes and their review. An Experiment measures whether a change supports its Hypothesis.</p>
 <table>
-<thead><tr><th>What the team needs</th><th>Useful practice or tool</th><th>What it gives us</th></tr></thead>
+<thead><tr><th>Question</th><th>What carries it?</th><th>What comes back?</th></tr></thead>
 <tbody>
-<tr><td>Explain an obligation</td><td>Documentation and behavior-driven development (BDD)</td><td>Describe why a behavior matters and agree what a customer should observe.</td></tr>
-<tr><td>Check a local change</td><td>Style guides, linters and test-driven development (TDD)</td><td>Flag mechanical issues and get quick feedback while implementing.</td></tr>
-<tr><td>Protect a boundary</td><td>Dependency rules, ArchUnit and API contract checks</td><td>Detect forbidden code dependencies or a mismatch with the published interface.</td></tr>
-<tr><td>Check a customer promise</td><td>An executable acceptance scenario</td><td>Compare observed behavior with the agreed outcome across the steps that matter.</td></tr>
+<tr><td>What outcome should improve?</td><td>Strategy and a measurable Hypothesis</td><td>An assessment of the measured effect</td></tr>
+<tr><td>What behavior must the change implement or preserve?</td><td>A specification, interface contract or acceptance criteria</td><td>A review or an executable check, depending on the artifact</td></tr>
+<tr><td>What do we do after the change reaches users?</td><td>An Experiment and decision criteria</td><td>A decision to continue, revise or stop based on observed results</td></tr>
 </tbody>
 </table>
-<p class="take">Every check has a scope. The review needs to know which obligations were exercised and which still need judgment.</p>
-
-## Protopipe links the rule to the evidence {.divider}
-
-<p class="act-label">Act II</p>
-<p class="lead">People agree on the outcome and its limits. The AI agent explores options with a developer. Checks verify what can be expressed as observable behavior or an explicit constraint.</p>
-
-## A shared artifact carries each handoff {.enforced8}
-
-<p class="lead">Keep the buyer’s agreed price as the rule travels from the business decision to implementation and release.</p>
-
-```{=html}
-<div class="artifact-flow enforcement">
-<div class="artifact-card">
-<span>Commitment</span>
-<strong>Customer promise</strong>
-The accepted order price stays fixed after checkout.
-<div class="artifact-tool"><b>Product Owner</b>Names the obligation and its reason.</div>
-</div>
-<div class="artifact-card">
-<span>Boundary</span>
-<strong>Order contract</strong>
-Logistics gets the accepted amount from Checkout.
-<div class="artifact-tool"><b>Architecture</b>Defines who owns the amount.</div>
-</div>
-<div class="artifact-card">
-<span>Example</span>
-<strong>Acceptance scenario</strong>
-Confirm at €100, update the catalog, then check what the customer sees.
-<div class="artifact-tool"><b>Product and development</b>Agree the expected result.</div>
-</div>
-<div class="artifact-card focus">
-<span>Implementation</span>
-<strong>Change and binding</strong>
-Connect the scenario steps to real calls and observations.
-<div class="artifact-tool"><b>Developer and AI pair</b>Test each candidate change.</div>
-</div>
-<div class="artifact-card learning">
-<span>Review</span>
-<strong>Versioned evidence</strong>
-Link the result to the affected rule and the version under review.
-<div class="artifact-tool"><b>Release reviewers</b>See the evidence behind approval.</div>
-</div>
-</div>
-```
-
-<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#process-transition-artifacts">Business presentation · Process Transition Artifacts</a></p>
-
-## How Shared Artifacts Stay Alive {.enforced8}
-
-<p class="lead">The Product Owner and Architecture agree that a confirmed order keeps its price after a catalog update.</p>
-
-```{=html}
-<div class="artifact-flow enforcement">
-<div class="artifact-card">
-<span>Communication</span>
-<strong>The customer promise</strong>
-A buyer who accepts €100 can rely on that amount after checkout.
-<div class="artifact-tool"><b>Accountability</b>The Product Owner owns the decision.</div>
-</div>
-<div class="artifact-card">
-<span>Shared artifact</span>
-<strong>The price rule</strong>
-Record the reason, the owner and the affected version. Link the order contract and shared scenario.
-<div class="artifact-tool"><b>Traceability</b>Checkout owns the accepted amount.</div>
-</div>
-<div class="artifact-card">
-<span>Executable artifact</span>
-<strong>The price scenario</strong>
-Confirm at €100, then change the catalog to €120. Expect €100 on the order and delivery note.
-<div class="artifact-tool"><b>Verification</b>The runner checks the actual result.</div>
-</div>
-<div class="artifact-card focus">
-<span>Release decision</span>
-<strong>A required check</strong>
-Attach the result to the version under review. Block promotion if the required check fails.
-<div class="artifact-tool"><b>Enforced by</b>The release pipeline.</div>
-</div>
-<div class="artifact-card learning">
-<span>Operating evidence</span>
-<strong>The dashboard</strong>
-Show each version and variant, its check status, missing evidence and owner.
-<div class="artifact-tool"><b>Visibility</b>The team can find and act on a failure.</div>
-</div>
-</div>
-```
-
-<p class="take">The checkout demo runs the price scenario. Connecting this checkout to a required release check and a dashboard is proposed pilot work.</p>
-<p class="refs"><a href="https://protopipe.github.io/noesis/pitch/presentation/#how-shared-artifacts-stay-alive">Adapted from the business presentation · How Shared Artifacts Stay Alive</a> · <a href="https://protopipe.github.io/noesis/07_mechanics/approved/M-007_no-release_without_observable-feedback/">Release feedback</a></p>
-
-## One versioned rule has four working views {.compact}
-
-<p class="lead">Each role sees the part of the rule it can act on. The links preserve context for the next person.</p>
-<table>
-<thead><tr><th>Role</th><th>What it needs</th><th>What it does</th></tr></thead>
-<tbody>
-<tr><td>Product Owner</td><td>The customer promise, its reason and the agreed example</td><td>Decides what must hold after the buyer accepts.</td></tr>
-<tr><td>Architecture</td><td>The ownership boundary and the order contract</td><td>Decides how Checkout can share the agreed price with Logistics.</td></tr>
-<tr><td>Developer</td><td>The scenario, the code it exercises and results by version</td><td>Keeps the check connected to observable behavior.</td></tr>
-<tr><td>AI agent</td><td>The relevant rule, one failing example and the code path it reaches</td><td>Proposes a scoped change and reruns the check with the developer.</td></tr>
-</tbody>
-</table>
-<p class="take">Review the promise with its owner. Review the technical boundary with Architecture. Reuse the same evidence where the two meet.</p>
-
-## What the demo, platform and pilot each cover
-
-<div class="cols three">
-<div class="panel mint"><span class="label">Demonstrated in the checkout demo</span><h3>The scenario detects the fault</h3><p>The executable example observes the wrong amount after a catalog update. The demo runs in memory.</p></div>
-<div class="panel gold"><span class="label">Existing platform mechanisms</span><h3>The platform can vary an artifact</h3><p>The UI platform supports variant assignment and can replace a rendering artifact for a variant. That is the basis for a controlled rollout.</p></div>
-<div class="panel red"><span class="label">Proposed integrated pilot</span><h3>Evidence gates this release</h3><p>Wire the check to real checkout services. Require a passing result for each version under review and show status, owner and missing evidence.</p></div>
-</div>
-<p class="take">The next step is to see what these roles and checks can establish in three checkout changes.</p>
-<p class="refs"><a href="https://github.com/protopipe/protopipe-ui-composition-platform/blob/fed30f44c04fb3a16e3698b16c0a34bf517e4f08/tests/bdd/features/boundedcontext/composer/02-experiment/rfa-overrides.feature">UI platform · Rendering artifact override scenario</a></p>
+<p class="take">Keep these questions separate when comparing tools. A passing implementation check can support a release decision, while observed outcomes inform the Strategy.</p>

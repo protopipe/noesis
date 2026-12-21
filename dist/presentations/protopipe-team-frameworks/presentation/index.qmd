@@ -1,14 +1,12 @@
 ---
-title: From strategy to executable evidence
-subtitle: Where Protopipe and spec-driven workflows help teams change software safely
+title: Strategy, hypothesis and experiment
+subtitle: Protopipe alongside Specmatic, OpenSpec and AIUP
 ---
 
 {{< include chapters/field.qmd >}}
 
-{{< include chapters/changes.qmd >}}
+{{< include chapters/originals.qmd >}}
 
 {{< include chapters/choice.qmd >}}
 
 {{< include chapters/end.qmd >}}
-
-{{< include chapters/matrices.qmd >}}
