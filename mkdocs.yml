@@ -10,6 +10,9 @@ site_dir: site
 
 theme:
   name: material
+  logo: 09_identity/assets/logo/out/png/logo-color-small-420px.png
+  favicon: 09_identity/assets/logo/out/png/logo-color-small-420px.png
+  font: false
   features:
     - navigation.instant
     - navigation.tracking
@@ -19,7 +22,12 @@ theme:
     - content.code.copy
     - toc.follow
   palette:
-    - scheme: default
+    - scheme: slate
+      primary: custom
+      accent: custom
+
+extra_css:
+  - assets/stylesheets/noesis.css
 
 markdown_extensions:
   - admonition

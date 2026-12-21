@@ -40,6 +40,11 @@ jobs:
         if: ${{ !cancelled() && steps.export.outcome != 'skipped' }}
         working-directory: dist/presentations/protopipe-enterprise-pitch
         run: python scripts/check_pdf.py
+      - name: Export and check Protopipe SDD
+        working-directory: dist/presentations/protopipe-sdd
+        run: |
+          ./scripts/export-pdf.sh
+          python scripts/check_presentation.py
       - name: Build documentation and verify presentation links
         id: docs
         if: ${{ !cancelled() && steps.export.outcome != 'skipped' }}
@@ -50,6 +55,12 @@ jobs:
           test -s site/pitch/assets/mockups/strategy-detail.html
           grep -q 'href="protopipe-enterprise-pitch.pdf"' site/index.html
           grep -q 'href="pitch/presentation/"' site/index.html
+          test -s site/protopipe-sdd.pdf
+          test -s site/sdd/presentation/index.html
+          test -s site/sdd/assets/business-originals/process-transition-artifacts.svg
+          grep -q 'href="sdd/presentation/"' site/index.html
+          grep -q 'href="protopipe-sdd.pdf"' site/index.html
+          test -s site/assets/stylesheets/noesis.css
       - name: Compare published presentation with approved screenshots
         if: ${{ !cancelled() && steps.docs.outcome == 'success' }}
         working-directory: dist/presentations/protopipe-enterprise-pitch
@@ -77,6 +88,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
           path: |
+            dist/presentations/protopipe-sdd/_site/protopipe-sdd.pdf
             dist/presentations/protopipe-enterprise-pitch/_site/pdf-diffs/
             dist/presentations/protopipe-enterprise-pitch/_site/web-diffs/
             dist/presentations/protopipe-enterprise-pitch/_site/protopipe-enterprise-pitch.pdf

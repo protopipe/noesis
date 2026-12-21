@@ -1,6 +1,6 @@
 ---
-title: Strategy, hypothesis and experiment
-subtitle: Protopipe alongside Specmatic, OpenSpec and AIUP
+title: Protopipe SDD
+subtitle: Strategy, hypothesis and experiment alongside Specmatic, OpenSpec and AIUP
 ---
 
 {{< include chapters/field.qmd >}}

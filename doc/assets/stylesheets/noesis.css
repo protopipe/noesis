@@ -1,0 +1,131 @@
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --md-default-bg-color: #081a17;
+  --md-default-bg-color--light: #132c27;
+  --md-default-bg-color--lighter: #193934;
+  --md-default-bg-color--lightest: #23463e;
+  --md-default-fg-color: #f3faf7;
+  --md-default-fg-color--light: #bccfc8;
+  --md-default-fg-color--lighter: #819d94;
+  --md-default-fg-color--lightest: #36554c;
+  --md-primary-fg-color: #0b211c;
+  --md-primary-fg-color--light: #173630;
+  --md-primary-fg-color--dark: #081a17;
+  --md-primary-bg-color: #f3faf7;
+  --md-primary-bg-color--light: #c3d7ce;
+  --md-accent-fg-color: #ff7493;
+  --md-accent-fg-color--transparent: #f7436e22;
+  --md-accent-bg-color: #081a17;
+  --md-typeset-color: #e4f0eb;
+  --md-typeset-a-color: #aff0d9;
+  --md-code-bg-color: #142d27;
+  --md-code-fg-color: #e4f0eb;
+  --md-footer-bg-color: #061410;
+  --md-footer-bg-color--dark: #061410;
+}
+
+.md-header,
+.md-tabs {
+  border-bottom: 1px solid #ffffff17;
+}
+
+.md-header__button.md-logo img {
+  height: auto;
+  width: 1.65rem;
+}
+
+.md-nav__link--active {
+  font-weight: 700;
+}
+
+.md-typeset a:focus-visible,
+.md-header a:focus-visible {
+  outline: 2px solid #aff0d9;
+  outline-offset: 4px;
+}
+
+.md-typeset .noesis-hero {
+  padding: clamp(1.5rem, 4vw, 2.65rem);
+  background: linear-gradient(115deg, #102f27, #0b211c 70%);
+  border: 1px solid #36554c;
+  border-top: 3px solid #f7436e;
+  border-radius: 0.7rem;
+}
+
+.md-typeset .noesis-hero p {
+  max-width: 38rem;
+  margin: 0.6rem 0 0;
+}
+
+.md-typeset .noesis-hero p:first-child {
+  margin: 0 0 0.8rem;
+}
+
+.md-typeset .noesis-hero strong {
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+}
+
+.md-typeset .noesis-hero__logo {
+  display: block;
+  width: clamp(150px, 20vw, 210px);
+  height: auto;
+}
+
+.md-typeset .noesis-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.8rem;
+}
+
+.md-typeset .noesis-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: #102720;
+  border: 1px solid #36554c;
+  border-radius: 0.55rem;
+}
+
+.md-typeset .noesis-card h3,
+.md-typeset .noesis-card p {
+  margin: 0;
+}
+
+.md-typeset .noesis-card p {
+  color: #bccfc8;
+}
+
+.md-typeset .noesis-card__links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.7rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.md-typeset .noesis-card__open,
+.md-typeset .noesis-card__pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.3rem;
+  font-weight: 650;
+}
+
+.md-typeset .noesis-card__open {
+  background: #f7436e;
+  color: #081a17;
+}
+
+.md-typeset .noesis-card__open:hover {
+  background: #ff829f;
+  color: #081a17;
+}
+
+.md-typeset .noesis-card__pdf {
+  border: 1px solid #527168;
+}

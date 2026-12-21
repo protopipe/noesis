@@ -1,9 +1,14 @@
 # Protopipe Noesis
 
-**Canonical reference model of Protopipe.**
+<div class="noesis-hero" markdown="1">
+![Protopipe](09_identity/assets/logo/out/png/logo-color-full-420px.png){ .noesis-hero__logo }
 
-Noesis contains the shared facts, constraints, relations, and language
-that define how Protopipe reasons about problems, outcomes, and structure.
+**The canonical reference for Protopipe**
+
+Noesis describes the shared language, principles and constraints that guide Protopipe’s decisions.
+</div>
+
+<!-- noesis-presentations -->
 
 No decisions are made here.
 All decisions are derived *outside* this repository

@@ -11,7 +11,7 @@ ENTRY_POINT = """<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url=presentation/index.html">
-<title>Choosing a framework for AI-assisted delivery</title>
+<title>Protopipe SDD</title>
 <a href="presentation/index.html">Open the presentation</a>
 </html>
 """

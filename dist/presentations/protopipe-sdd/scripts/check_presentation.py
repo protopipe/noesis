@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
-PDF = SITE / "protopipe-team-frameworks.pdf"
+PDF = SITE / "protopipe-sdd.pdf"
 
 # Keep browser navigation, PDF text checks and screenshot tolerances consistent
 # with the Enterprise Pitch, while keeping each deck's images separate.

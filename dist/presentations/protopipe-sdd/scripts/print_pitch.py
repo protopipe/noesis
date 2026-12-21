@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 
 site = Path(__file__).resolve().parents[1] / "_site"
-output = site / "protopipe-team-frameworks.pdf"
+output = site / "protopipe-sdd.pdf"
 originals = site.parent / "presentation" / "business-originals.pdf"
 browser_bin = os.getenv("BROWSER_BIN") or which("google-chrome") or which("chromium")
 handler = partial(SimpleHTTPRequestHandler, directory=str(site))
@@ -37,7 +37,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     for rendered_page, source_number in zip(rendered.pages, source_pages, strict=True):
         selected_page = original_by_number[source_number] if source_number else rendered_page
         writer.add_page(selected_page)
-    writer.add_metadata({"/Title": "Strategy, hypothesis and experiment"})
+    writer.add_metadata({"/Title": "Protopipe SDD"})
     writer.write(output)
     print(f"Printed {page.locator('.pdf-page').count()} slides to {output}")
     browser.close()
