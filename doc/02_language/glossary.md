@@ -113,6 +113,12 @@ Cohesion is a force that **keeps elements together**.
 An invariant is a rule about state or behavior
 that must never be violated within a defined scope.
 
+An artifact owns its invariants. Composition preserves the applicable
+guarantees of each selected artifact across all levels. An experiment may
+explicitly substitute an artifact with a variant that defines its own
+guarantees. The surrounding composition and unchanged artifacts retain theirs.
+The way a guarantee is verified depends on the kind of invariant.
+
 In Protopipe, invariants are primarily **local**:
 - they belong to a capability, boundary, or responsibility unit
 - they exist to reduce complexity by enabling local reasoning
@@ -125,13 +131,14 @@ A good structural cut makes invariants local.
 
 ### Local Invariant
 
-A local invariant is enforced in exactly one place (one boundary).
+A local invariant is owned and defined at one boundary.
 It enables local reasoning and low coordination.
+Checking the same guarantee in several compositions preserves that ownership.
 
 ### Distributed Invariant
 
-A distributed invariant must be re-implemented or re-checked
-across multiple components or teams.
+A distributed invariant requires coordinated enforcement across multiple
+components or teams.
 It increases coupling and coordination cost.
 
 
@@ -830,6 +837,20 @@ Cucumber features are expected to be readable by non-developers.
 
 ---
 
+## Bounded Context
+
+A bounded context is the explicit boundary within which a domain model and
+its language have a consistent meaning. The context defines who owns the
+model and its invariants. A [context map](#context-map) records how models
+relate and where data or events need translation across boundaries.
+
+Frontend and backend describe responsibilities. A single bounded context can
+span both, and either can work with several bounded contexts. For example, a
+checkout UI can present Cart and Payment together while each context owns
+its own model. When Storybook models a scenario across these boundaries, its
+consumer expectations describe the UI's needs and can be verified with each
+provider.
+
 ## Context Map
 
 A Context Map describes the boundaries and relationships
@@ -1177,19 +1198,64 @@ The glossary is a primary source for AI context stability.
 
 ---
 
-## Invariant
+## Usage Context
 
-An invariant is a property or constraint
-that must remain unchanged within its defined context.
+A usage context describes how the interface is used. It can specify a device
+profile, a viewport and tags for shared usage characteristics. A composition
+selects the usage contexts in which to render its scenarios.
 
-Invariants define what an element guarantees,
-regardless of where or how it is used.
+## Frontend
 
-Experiments may introduce variants,
-but they must not silently change invariants.
-If an invariant must change,
-the affected element must be substituted,
-not modified in place.
+The frontend owns how information is presented and how users interact with it.
+Its model can include view data, interaction states and design guarantees.
+For example, a checkout screen can require a visible purchase button and
+show confirmation as pending while it waits for an outcome.
+
+## Backend
+
+The backend owns the service-side behavior it provides, including the
+authoritative business decisions and invariants of the domain models it
+serves. For example, a payment service determines whether payment is
+authorized and exposes the outcome through a contract. The frontend uses
+that outcome to choose what to present.
+
+## State
+
+A state is the condition of a component at a given point, such as loading,
+ready or error. Instances in the same composition can be in different states.
+
+## Scenario
+
+In frontend design and composition, a scenario is a named situation for a
+component. It describes the state to present and supplies the test data for it.
+The same scenario can be rendered in several usage contexts with the same data.
+
+## Render
+
+A render is the concrete presentation produced from a scenario in a usage
+context. The same scenario can produce different renders across contexts.
+
+## Story
+
+A story connects named scenarios through actions and events. A story step
+references a scenario, which provides its state and test data.
+
+## Design Contract
+
+A design contract declares the design and UX guarantees of an object. It is
+optional. Other forms of contract can express an artifact's data, behavior or
+interface guarantees.
+
+## Design Invariant
+
+A design invariant is an [invariant](#invariant) about design or UX. It applies
+within its declared scope and can be verified through one or more assertions.
+
+## Ruleset
+
+A ruleset is a named, reusable collection of design guarantees. It can express
+a single guarantee or several. A design takes on those guarantees where it
+applies the ruleset.
 
 ---
 
